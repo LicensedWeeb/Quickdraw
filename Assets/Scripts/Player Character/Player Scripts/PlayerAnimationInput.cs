@@ -17,6 +17,18 @@ public class PlayerAnimationInput : MonoBehaviour
         if(playerMovement != null && animator != null)
         {
             animator.SetBool("isGrounded", playerMovement.isGrounded());
+
+            if (playerMovement.Input.x < 0)
+            {
+                float movement = playerMovement.Input.x * -1;
+                playerMovement.model.transform.rotation = Quaternion.Euler(0, -90, 0);
+                animator.SetFloat("movement", movement);
+            }
+            else
+            {
+                playerMovement.model.transform.rotation = Quaternion.Euler(0, 90, 0);
+                animator.SetFloat("movement", playerMovement.Input.x);
+            }            
         }
     }
 }

@@ -22,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
     public String SelectedCharacter;
 
     [Header("Bullshit")]
-    private Vector2 Input;
+    public Vector2 Input;
     private CharacterController characterController;
     private Vector3 direction;
 
