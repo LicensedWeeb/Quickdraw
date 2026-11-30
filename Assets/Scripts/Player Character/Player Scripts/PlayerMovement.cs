@@ -8,6 +8,7 @@ using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
 [RequireComponent(typeof(CharacterController))]
@@ -43,8 +44,11 @@ public class PlayerMovement : MonoBehaviour
 
     [Header ("Slide Variables")]
     [SerializeField] private float slideSpeed = 3f;
-    [SerializeField] private float maxSlideTime = 1f;
-    private float slideTimer = 0f;
+    public float boostedSlideSpeed = 3f;
+    [HideInInspector] public float currentSlideSpeed = 0.0f;
+
+    public float maxSlideTime = 1f;
+    [HideInInspector] public float slideTimer = 0f;
     [SerializeField] private float slideCooldown = 0.2f;
     private float slideCooldownTimer = 0f;
 
@@ -100,6 +104,7 @@ public class PlayerMovement : MonoBehaviour
         SelectedCharacter = "Cowgirl";
         startYScale = playerObj.localScale.y;
         slideYScale = playerObj.localScale.y * 0.5f;
+        currentSlideSpeed = slideSpeed;
     }
     private void Update()
     {
@@ -117,7 +122,7 @@ public class PlayerMovement : MonoBehaviour
             slideTimer += Time.deltaTime;
 
             //Needs if statement to check if player is on a slope will add when level is closer to completion
-            characterController.Move(direction * movement.currentSpeed * slideSpeed * Time.deltaTime);
+            characterController.Move(direction * movement.currentSpeed * currentSlideSpeed * Time.deltaTime);
 
             if (slideTimer >= maxSlideTime)
             {
@@ -127,6 +132,7 @@ public class PlayerMovement : MonoBehaviour
                 characterController.Move(transform.up * characterController.height);
                 characterController.height *= 2;
                 slideCooldownTimer = slideCooldown;
+                currentSlideSpeed = slideSpeed;
                 Debug.Log("Stop Sliding");
 
             }

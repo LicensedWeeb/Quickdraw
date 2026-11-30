@@ -180,6 +180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   model: {fileID: 2241641908419244676}
   SelectedCharacter: 
+  Input: {x: 0, y: 0}
   gravity: -15
   gravityMultiplier: 1
   velocity: 0
@@ -192,8 +193,11 @@ MonoBehaviour:
     acceleration: 20
     isSprinting: 0
     currentSpeed: 0
-  slideSpeed: 3
+  slideSpeed: 0.5
+  boostedSlideSpeed: 3
+  currentSlideSpeed: 0
   maxSlideTime: 1
+  slideTimer: 0
   slideCooldown: 1
   playerObj: {fileID: 1463733500149852222}
   slideYScale: 0.5
