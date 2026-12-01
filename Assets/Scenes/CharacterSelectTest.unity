@@ -1931,6 +1931,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
   players: []
   cam: {fileID: 1287462011}
+  Objective: {fileID: 0}
 --- !u!4 &1338250384
 Transform:
   m_ObjectHideFlags: 0
