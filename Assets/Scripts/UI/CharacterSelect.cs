@@ -55,6 +55,7 @@ public class CharacterSelect : MonoBehaviour
         Destroy(CurrentPlayer.GetComponent<PlayerMovement>().model);
         CurrentPlayer.GetComponent<PlayerMovement>().model = Instantiate(characterModels[passedInt]);
         CurrentPlayer.GetComponent<PlayerMovement>().model.transform.parent = CurrentPlayer.transform;
+        CurrentPlayer.GetComponent<PlayerMovement>().model.transform.position = CurrentPlayer.GetComponent<PlayerMovement>().modelPos.position;
         CurrentPlayer.GetComponent<PlayerMovement>().grappleLineRenderer = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<LineRenderer>();
         CurrentPlayer.GetComponent<PlayerAnimationInput>().animator = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<Animator>();
     }

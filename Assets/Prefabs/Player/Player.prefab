@@ -38,6 +38,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5688769370213584091}
+  - {fileID: 8992764841893511617}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &3595318254177737008
@@ -179,6 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   model: {fileID: 5024118561808078433}
+  modelPos: {fileID: 8992764841893511617}
   SelectedCharacter: 
   Input: {x: 0, y: 0}
   gravity: -15
@@ -323,6 +325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c3911472896ef840a4ef4dc26cb1645, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  animator: {fileID: 79223415184143869}
 --- !u!114 &-6107180192065794317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,6 +338,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df96669965cb4d29a0176903c854365a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.VisualScripting.Core::Unity.VisualScripting.UnityOnCollisionEnterMessageListener
+--- !u!1 &7688749369896251847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8992764841893511617}
+  m_Layer: 7
+  m_Name: ModelPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8992764841893511617
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7688749369896251847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.896, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2701726091381235778}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &5239467377762018327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -401,6 +435,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9c71eb421f8ce5749a06b22b8d6c0a23, type: 3}
+--- !u!95 &79223415184143869 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5309504916886196714, guid: 9c71eb421f8ce5749a06b22b8d6c0a23, type: 3}
+  m_PrefabInstance: {fileID: 5239467377762018327}
+  m_PrefabAsset: {fileID: 0}
 --- !u!120 &3447726858944767097 stripped
 LineRenderer:
   m_CorrespondingSourceObject: {fileID: 7453064437851308142, guid: 9c71eb421f8ce5749a06b22b8d6c0a23, type: 3}

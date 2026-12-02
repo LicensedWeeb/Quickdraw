@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Character Select")]
     public GameObject model;
+    public Transform modelPos;
     public String SelectedCharacter;
 
     [Header("Bullshit")]
