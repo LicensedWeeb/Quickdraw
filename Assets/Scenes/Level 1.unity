@@ -7564,7 +7564,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.009999999, y: 0.028875155, z: 0.0154934805}
   m_Center: {x: 8.5596275e-10, y: 0.013388625, z: 0.007746737}
@@ -42465,7 +42465,7 @@ Transform:
   m_GameObject: {fileID: 205977644}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 180.6, y: 1.023, z: -1.37}
+  m_LocalPosition: {x: 180.6, y: 1.023, z: -1.6}
   m_LocalScale: {x: 381.23865, y: 59.550102, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -185764,6 +185764,146 @@ PrefabInstance:
       propertyPath: objective
       value: 
       objectReference: {fileID: 610805756}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: movementSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[0].time
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[1].time
+      value: 0.020740926
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[2].time
+      value: 0.49882588
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[3].time
+      value: 1.0870667
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[4].time
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[0].value
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[1].value
+      value: 1.5830209
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[2].value
+      value: 1.5885475
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[3].value
+      value: 1.7410736
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[4].value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[0].inSlope
+      value: 52.216614
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[1].inSlope
+      value: 0.6849996
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[2].inSlope
+      value: 0.1354259
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[3].inSlope
+      value: 0.20145336
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[4].inSlope
+      value: -134.61868
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[0].inWeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[0].outSlope
+      value: 52.216614
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[1].inWeight
+      value: 0.1628658
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[1].outSlope
+      value: 0.6849996
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[2].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[2].outSlope
+      value: 0.1354259
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[3].inWeight
+      value: 0.12461371
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[3].outSlope
+      value: 0.20145336
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[4].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[4].outSlope
+      value: -134.61868
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[0].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[1].outWeight
+      value: 0.14096089
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[2].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[4].outWeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[0].tangentMode
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[1].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[2].tangentMode
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[3].tangentMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 530891494525993983, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
+      propertyPath: MovementMult.m_Curve.Array.data[4].tangentMode
+      value: 34
+      objectReference: {fileID: 0}
     - target: {fileID: 1709162792706880331, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
       propertyPath: m_LocalScale.x
       value: 22.668945
