@@ -8,7 +8,7 @@ public class CharacterSelect : MonoBehaviour
 
     public GameObject CurrentPlayer;
     [SerializeField] private int playerNum;
-    [SerializeField] private Mesh[] characterModels;
+    [SerializeField] private GameObject[] characterModels;
     [SerializeField] private TMP_Text nextBtn;
     [SerializeField] private GameObject selectUI;
 
@@ -28,26 +28,36 @@ public class CharacterSelect : MonoBehaviour
 
     public void CowGirl()
     {
-        CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<MeshFilter>().mesh = characterModels[0];
+        SpawnPrefab(0);
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Cowgirl";
     }
 
     public void Outlaw()
     {
-        CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<MeshFilter>().mesh = characterModels[1];
+        SpawnPrefab(0);
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Outlaw";
     }
 
     public void Prospector()
     {
-        CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<MeshFilter>().mesh = characterModels[2];
+        SpawnPrefab(0);
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Prospector";
     }
 
     public void Barkeeper()
     {
-        CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<MeshFilter>().mesh = characterModels[3];
+        SpawnPrefab(0);
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Barkeeper";
+    }
+
+    void SpawnPrefab(int passedInt)
+    {
+        Destroy(CurrentPlayer.GetComponent<PlayerMovement>().model);
+        CurrentPlayer.GetComponent<PlayerMovement>().model = Instantiate(characterModels[passedInt]);
+        CurrentPlayer.GetComponent<PlayerMovement>().model.transform.parent = CurrentPlayer.transform;
+        CurrentPlayer.GetComponent<PlayerMovement>().model.transform.position = CurrentPlayer.GetComponent<PlayerMovement>().modelPos.position;
+        CurrentPlayer.GetComponent<PlayerMovement>().grappleLineRenderer = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<LineRenderer>();
+        CurrentPlayer.GetComponent<PlayerAnimationInput>().animator = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<Animator>();
     }
 
     public void NextPlayer()

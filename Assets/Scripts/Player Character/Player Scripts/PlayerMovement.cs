@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Character Select")]
     public GameObject model;
+    public Transform modelPos;
     public String SelectedCharacter;
 
     [Header("Bullshit")]
@@ -122,7 +123,7 @@ public class PlayerMovement : MonoBehaviour
             slideTimer += Time.deltaTime;
 
             //Needs if statement to check if player is on a slope will add when level is closer to completion
-            characterController.Move(direction * movement.currentSpeed * currentSlideSpeed * Time.deltaTime);
+            characterController.Move(Vector3.ProjectOnPlane(direction, Vector3.up) * movement.currentSpeed * currentSlideSpeed * Time.deltaTime);
 
             if (slideTimer >= maxSlideTime)
             {
