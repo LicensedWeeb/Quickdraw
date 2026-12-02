@@ -193,8 +193,11 @@ MonoBehaviour:
     acceleration: 20
     isSprinting: 0
     currentSpeed: 0
-  slideSpeed: 3
+  slideSpeed: 0.5
+  boostedSlideSpeed: 3
+  currentSlideSpeed: 0
   maxSlideTime: 1
+  slideTimer: 0
   slideCooldown: 1
   playerObj: {fileID: 5688769370213584091}
   slideYScale: 0.5
