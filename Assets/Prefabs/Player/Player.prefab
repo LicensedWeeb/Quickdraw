@@ -206,11 +206,15 @@ MonoBehaviour:
   maxGrappleDistance: 100
   grappleDelay: 10
   grappleTimer: 0
+  grappleSpeed: 10
   maxGrappleTime: 0.1
   grappleCooldown: 1
   overShootYAxis: 2
   grappleLineRenderer: {fileID: 3447726858944767097}
-  grappleVelocity: 25
+  grappleAcceleration: 40
+  maxGrappleSpeed: 30
+  grappleStopDistance: 2
+  grappleVelocity: {x: 0, y: 0, z: 0}
   isStunned: 0
   stunTimer: 0
   stunTime: 1
