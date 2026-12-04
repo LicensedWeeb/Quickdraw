@@ -558,10 +558,10 @@ MonoBehaviour:
   CurrentPlayer: {fileID: 0}
   playerNum: 0
   characterModels:
-  - {fileID: -32075172766063041, guid: ccc5e8a18ab8f7b4da8d40e8926c65b9, type: 3}
-  - {fileID: 2577683184076091189, guid: 94a164c31afffb840a0f90afdc04a449, type: 3}
-  - {fileID: -4354313105992905776, guid: a2d6934a3c2f59e4bb447ea7e526b0ec, type: 3}
-  - {fileID: -6276530520861905526, guid: 86f8df9be29acef40853aea56970efd4, type: 3}
+  - {fileID: 2988922225912259746, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
+  - {fileID: 328107960303516545, guid: 05f6957285c89684a85cdae499b9597e, type: 3}
+  - {fileID: 1350834114405675751, guid: b16f2fdedb0ea5b4b8b66b7b92dcb051, type: 3}
+  - {fileID: 7988286732362475530, guid: 271f827d284661e499bf1c5d404b1760, type: 3}
   nextBtn: {fileID: 1413702452}
   selectUI: {fileID: 472662671}
 --- !u!1 &614296325
