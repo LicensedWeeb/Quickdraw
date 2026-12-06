@@ -34,19 +34,19 @@ public class CharacterSelect : MonoBehaviour
 
     public void Outlaw()
     {
-        SpawnPrefab(0);
+        SpawnPrefab(1);
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Outlaw";
     }
 
     public void Prospector()
     {
-        SpawnPrefab(0);
+        SpawnPrefab(2);
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Prospector";
     }
 
     public void Barkeeper()
     {
-        SpawnPrefab(0);
+        SpawnPrefab(3);
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Barkeeper";
     }
 
