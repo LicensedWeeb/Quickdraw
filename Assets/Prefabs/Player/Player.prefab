@@ -147,9 +147,9 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Sprint[/Keyboard/leftShift]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1493495240809986087}
+      - m_Target: {fileID: 11500000, guid: bf092719fb8796943aa877f0fef30e1d, type: 3}
         m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
-        m_MethodName: slide
+        m_MethodName: 
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -163,13 +163,13 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Slide[/Keyboard/leftCtrl]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 5224746337691182629}
+        m_TargetAssemblyTypeName: PlayerPowerups, Assembly-CSharp
+        m_MethodName: UseAbility
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -315,7 +315,7 @@ MonoBehaviour:
   dashPrefab: {fileID: 0}
   playerPrefab: {fileID: 7372480515013230141}
   handBone: {fileID: 0}
-  objectSpawnPoint: {fileID: 0}
+  projectileSpawnPoint: {fileID: 0}
   dynamitePropulsion: 20
   goldenNuggetTime: 1
   isNuggetTime: 0
