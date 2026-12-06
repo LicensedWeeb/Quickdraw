@@ -25,14 +25,16 @@ public class DynamiteExplosion : MonoBehaviour
         else if(cameraManager != null)
         {
             PlayerMovement playerBody;
+            PlayerPowerups playerPowerups;
             Vector3 playerDist = Vector3.zero;
             for (int i = 0; i < cameraManager.players.Count; ++i)
             {
                 playerDist = cameraManager.players[i].reference.transform.position - transform.position;
                 if (playerDist.magnitude < explosionRadius)
                 {
+                    playerPowerups = cameraManager.players[i].reference.GetComponent<PlayerPowerups>();
                     playerBody = cameraManager.players[i].reference.GetComponent<PlayerMovement>();
-                    if (playerBody != null)
+                    if (playerBody != null && (playerPowerups == null || !playerPowerups.isNuggetTime))
                     {
                         playerBody.AddImpulse(playerDist.normalized * explosionImpulse * playerBody.mass);
                     }

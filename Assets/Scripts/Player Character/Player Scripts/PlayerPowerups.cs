@@ -15,7 +15,7 @@ public class PlayerPowerups : MonoBehaviour
 
     [SerializeField] private float goldenNuggetTime = 1.0f;
     private float goldenNuggetTimer = 0.0f;
-    bool isNuggetTime;
+    [HideInInspector] public bool isNuggetTime = false;
     bool isLockingOn;
     [SerializeField] private float lockOnTime = 1.0f;
     private float lockOnTimer = 0.0f;
@@ -37,7 +37,7 @@ public class PlayerPowerups : MonoBehaviour
     {
         if (context.performed && powerupObj != null)
         {
-            if (powerupObj == goldenNuggetPrefab)
+            if (powerupObj == goldenNuggetPrefab)   // Fully functional
             {
                 isNuggetTime = true;
                 goldenNuggetTimer = goldenNuggetTime;
@@ -71,8 +71,12 @@ public class PlayerPowerups : MonoBehaviour
         if(Physics.Raycast(transform.position, RayDisplacement.normalized, out hit, RayDisplacement.magnitude) && hit.collider.gameObject == playerPrefab)
         {
             PlayerMovement PlayerScript = hit.collider.gameObject.GetComponent<PlayerMovement>();   
-            PlayerScript.isStunned = true;
-            PlayerScript.stunTimer = PlayerScript.stunTime;
+            PlayerPowerups PlayerPowerup = hit.collider.gameObject.GetComponent<PlayerPowerups>();
+            if (PlayerScript != null && PlayerPowerup != null && !PlayerPowerup.isNuggetTime)
+            {
+                PlayerScript.isStunned = true;
+                PlayerScript.stunTimer = PlayerScript.stunTime;
+            }
         }
     }
 
