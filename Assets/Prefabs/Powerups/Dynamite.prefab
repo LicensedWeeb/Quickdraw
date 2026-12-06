@@ -66,6 +66,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8761760475273473593}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 341033325073840688}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 999392747627328801}
   m_SourcePrefab: {fileID: 100100000, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
 --- !u!1 &7199444200745628419 stripped
 GameObject:
@@ -88,3 +94,51 @@ MonoBehaviour:
   explosionRadius: 1
   explosionImpulse: 10
   cameraManager: {fileID: 0}
+--- !u!54 &341033325073840688
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7199444200745628419}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 8
+  m_CollisionDetection: 0
+--- !u!65 &999392747627328801
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7199444200745628419}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.4, y: 0.5, z: 0.6}
+  m_Center: {x: -0.1, y: 0.05, z: -0.35}

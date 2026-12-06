@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 
 public class PlayerPowerups : MonoBehaviour
@@ -8,10 +9,14 @@ public class PlayerPowerups : MonoBehaviour
     [HideInInspector] public GameObject powerupObj;
     [SerializeField] private GameObject goldenNuggetPrefab;
     [SerializeField] private GameObject quickDrawPrefab;
-    [SerializeField] private GameObject slowDrawPrefab;
+    [SerializeField] private GameObject dynamitePrefab;
+    public GameObject slowDrawPrefab;
     [SerializeField] private GameObject dashPrefab;
     [SerializeField] private GameObject playerPrefab;
+    public GameObject handBone;
+    [SerializeField] private GameObject projectileSpawnPoint;
 
+    [SerializeField] private float dynamitePropulsion = 20.0f;
 
     [SerializeField] private float goldenNuggetTime = 1.0f;
     private float goldenNuggetTimer = 0.0f;
@@ -35,31 +40,53 @@ public class PlayerPowerups : MonoBehaviour
 
     public void UseAbility(InputAction.CallbackContext context)
     {
+        if (!context.started)
+            return;
         if (context.performed && powerupObj != null)
         {
             if (powerupObj == goldenNuggetPrefab)   // Fully functional
             {
                 isNuggetTime = true;
                 goldenNuggetTimer = goldenNuggetTime;
-                powerupObj = null;
             }
             else if (powerupObj == quickDrawPrefab)
             {
                 body.AddImpulse(Vector3.Normalize(-transform.forward - transform.up) * quickDrawForce * body.mass);
-                powerupObj = null;
             }
             else if (powerupObj == dashPrefab)
             {
                 body.AddImpulse(transform.forward * dashForce * body.mass); // Might need to just make this 
-                powerupObj = null;
             }
             else if (powerupObj == slowDrawPrefab)
             {
                 isLockingOn = true;
                 lockOnTimer = lockOnTime;
-                powerupObj = null;
+                return;
             }
-
+            else if (powerupObj == dynamitePrefab && projectileSpawnPoint != null)
+            {
+                if(handBone != null)
+                    handBone.transform.DetachChildren();
+                powerupObj.transform.position = projectileSpawnPoint.transform.position;
+                
+                Rigidbody body = powerupObj.GetComponent<Rigidbody>();
+                Collider collider = powerupObj.GetComponent<Collider>();
+                
+                if (body != null && collider != null)
+                {
+                    collider.enabled = true;
+                    body.isKinematic = false;
+                    body.AddForce(transform.forward * dynamitePropulsion, ForceMode.Impulse);
+                }
+                powerupObj = null;
+                return;
+            }
+            if (handBone != null && powerupObj != null)
+            {
+                handBone.transform.DetachChildren();
+                Destroy(powerupObj);
+            }
+            powerupObj = null;
         }
 
     }
@@ -76,6 +103,12 @@ public class PlayerPowerups : MonoBehaviour
             {
                 PlayerScript.isStunned = true;
                 PlayerScript.stunTimer = PlayerScript.stunTime;
+                if (handBone != null && powerupObj != null)
+                {
+                    handBone.transform.DetachChildren();
+                    Destroy(powerupObj);
+                }
+                powerupObj = null;
             }
         }
     }
