@@ -7,12 +7,6 @@ public class PlayerPowerups : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [HideInInspector] public GameObject powerupObj;
-    [SerializeField] private GameObject goldenNuggetPrefab;
-    [SerializeField] private GameObject quickDrawPrefab;
-    [SerializeField] private GameObject dynamitePrefab;
-    public GameObject slowDrawPrefab;
-    [SerializeField] private GameObject dashPrefab;
-    [SerializeField] private GameObject playerPrefab;
     [HideInInspector] public GameObject handBone;
     [SerializeField] private GameObject projectileSpawnPoint;
 
@@ -21,7 +15,7 @@ public class PlayerPowerups : MonoBehaviour
     [SerializeField] private float goldenNuggetTime = 1.0f;
     private float goldenNuggetTimer = 0.0f;
     [HideInInspector] public bool isNuggetTime = false;
-    bool isLockingOn;
+    [HideInInspector] public bool isLockingOn;
     [SerializeField] private float lockOnTime = 1.0f;
     private float lockOnTimer = 0.0f;
     [SerializeField] private float quickDrawForce = 6.0f;
@@ -48,32 +42,31 @@ public class PlayerPowerups : MonoBehaviour
     {
         if (context.started && powerupObj != null)
         {
-            Debug.LogWarning("Horgles");
-            if (powerupObj == goldenNuggetPrefab)   // Fully functional
+            if (powerupObj.CompareTag("Golden Nugget"))   // Fully functional
             {
                 isNuggetTime = true;
                 goldenNuggetTimer = goldenNuggetTime;
                 Debug.LogWarning("Nurget");
 
             }
-            else if (powerupObj == quickDrawPrefab)
+            else if (powerupObj.CompareTag("Quick Draw"))
             {
                 Debug.LogWarning("quick draw");
                 body.AddImpulse(Vector3.Normalize(-transform.forward - transform.up) * quickDrawForce * body.mass);
             }
-            else if (powerupObj == dashPrefab)
+            else if (powerupObj.CompareTag("Dash"))
             {
                 Debug.LogWarning("darsh");
                 body.AddImpulse(transform.forward * dashForce * body.mass); // Might need to just make this 
             }
-            else if (powerupObj == slowDrawPrefab && !isLockingOn)
+            else if (powerupObj.CompareTag("Slow Draw") && !isLockingOn)
             {
                 Debug.LogWarning("lorcking on");
                 isLockingOn = true;
                 lockOnTimer = lockOnTime;
                 return;
             }
-            else if (powerupObj == dynamitePrefab && projectileSpawnPoint != null)
+            else if (powerupObj.CompareTag("Dynamite") && projectileSpawnPoint != null)
             {
                 Debug.LogWarning("dyrnamite");
                 if (handBone != null)
@@ -97,6 +90,7 @@ public class PlayerPowerups : MonoBehaviour
             }
             if (handBone != null && powerupObj != null)
             {
+                Debug.LogWarning("Destroyed by something it shouldn't be");
                 handBone.transform.DetachChildren();
                 Destroy(powerupObj);
             }
@@ -109,7 +103,7 @@ public class PlayerPowerups : MonoBehaviour
     {
         Vector3 RayDisplacement = PlayerPos - transform.position;
         RaycastHit hit;
-        if(Physics.Raycast(transform.position, RayDisplacement.normalized, out hit, RayDisplacement.magnitude) && hit.collider.gameObject == playerPrefab)
+        if(Physics.Raycast(transform.position, RayDisplacement.normalized, out hit, RayDisplacement.magnitude) && hit.collider.gameObject.CompareTag("Player"))
         {
             PlayerMovement PlayerScript = hit.collider.gameObject.GetComponent<PlayerMovement>();   
             PlayerPowerups PlayerPowerup = hit.collider.gameObject.GetComponent<PlayerPowerups>();

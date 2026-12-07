@@ -42,7 +42,8 @@ public class DynamiteExplosion : MonoBehaviour
                     }
                 }
             }
-            Destroy(this.gameObject);
+            Debug.LogWarning("Destruct");
+            Destroy(gameObject);
             // Explodes
         }
     }

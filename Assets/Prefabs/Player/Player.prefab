@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 5443072589961180689}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -308,21 +308,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPowerups
   powerupObj: {fileID: 0}
-  goldenNuggetPrefab: {fileID: 3439752650092939422, guid: 8c2003f4185d98e44aaa24a79165cc9e, type: 3}
-  quickDrawPrefab: {fileID: 441489349393219906, guid: 25463f1c2a6d15c4eadc9ba8cd775f29, type: 3}
-  dynamitePrefab: {fileID: 7199444200745628419, guid: f8da5b30b09cd774199a77e3ffc1b2f1, type: 3}
   slowDrawPrefab: {fileID: 1117155239355949967, guid: 904f3ba6b03799f4fb5276cc3fa38d5d, type: 3}
-  dashPrefab: {fileID: 7259270212743376188, guid: f856111ee3018f3458e6a5c1fcaffd3d, type: 3}
-  playerPrefab: {fileID: 7372480515013230141}
   handBone: {fileID: 0}
   projectileSpawnPoint: {fileID: 5443072589961180689}
-  dynamitePropulsion: 20
+  dynamitePropulsion: 6
   goldenNuggetTime: 1
   isNuggetTime: 0
   lockOnTime: 1
   quickDrawForce: 20
   dashForce: 200
-  currentRigName: CowgirlRig
 --- !u!114 &2169368392656656460
 MonoBehaviour:
   m_ObjectHideFlags: 0

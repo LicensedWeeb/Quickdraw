@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LONGRANGE_RIFLE
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_TagString
+      value: Slow draw
+      objectReference: {fileID: 0}
     - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
       propertyPath: m_LocalScale.x
       value: 7

@@ -66,10 +66,11 @@ public class GenerateRandomItem : MonoBehaviour
                    RandNum -= itemArray.itemOptions[i].chanceToGet;
                     if(RandNum <= 0)
                     {
-                        if (playerPowerups.powerupObj == playerPowerups.slowDrawPrefab)
+                        if (playerPowerups.powerupObj != null && playerPowerups.powerupObj.CompareTag("Slow Draw") && playerPowerups.isLockingOn)
                             break;
                         if(playerPowerups.powerupObj != null && playerPowerups.handBone != null)
                         {
+                            Debug.LogWarning("Destroyed by Item Box?");
                             Destroy(playerPowerups.powerupObj);
                         }
                         playerPowerups.powerupObj = itemArray.itemOptions[i].item;  // Moved this here to avoid issues with
