@@ -52,6 +52,50 @@ PrefabInstance:
       propertyPath: m_Name
       value: LONGRANGE_RIFLE
       objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.2089
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1916
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0663
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.015740745
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.9097078
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.32582256
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.25695083
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080186960337338433, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -606252925335489255, guid: 7774fd681f7c62848911ab0f48baadfc, type: 3}

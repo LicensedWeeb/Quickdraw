@@ -27,8 +27,6 @@ public class PlayerPowerups : MonoBehaviour
     [SerializeField] private float quickDrawForce = 6.0f;
     [SerializeField] private float dashForce = 6.0f;
 
-    public string currentRigName = "CowgirlRig";
-
     PlayerMovement body;
     CameraManager cameraManager;
 
@@ -38,11 +36,11 @@ public class PlayerPowerups : MonoBehaviour
     {
         body = GetComponent<PlayerMovement>();
         cameraManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
-        Transform transform = body.model.transform.Find( currentRigName + "/MCH-torso.parent/torso/MCH-spine.002/spine_fk.002/MCH-spine.003/spine_fk.003/tweak_spine.003/ORG-spine.003/ORG-shoulder.L/DEF-upper_arm.L/DEF-upper_arm.L.001/DEF-forearm.L/DEF-forearm.L.001/DEF-hand.L/ORG-palm.01.L/DEF-palm.01.L/PowerupHolder");
-        if(transform != null && transform.gameObject != null)
+        JointData joint = body.model.GetComponent<JointData>();
+        if (joint != null)
         {
             Debug.LogWarning("AHHHHHHHH");
-            handBone = transform.gameObject;
+            handBone = joint.PowerupJoint;
         }
     }
 

@@ -53,16 +53,32 @@ PrefabInstance:
       value: Dynamite
       objectReference: {fileID: 0}
     - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.166
       objectReference: {fileID: 0}
     - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.053
       objectReference: {fileID: 0}
     - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.026
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -102,10 +118,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db50aafd0d5fd1541886b066f8a6b48e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  explosionTime: 1
+  explosionTime: 3
   explosionTimer: 0
-  explosionRadius: 1
-  explosionImpulse: 1
+  explosionRadius: 4
+  explosionImpulse: 4
   IsExploding: 0
   cameraManager: {fileID: 0}
 --- !u!54 &341033325073840688
