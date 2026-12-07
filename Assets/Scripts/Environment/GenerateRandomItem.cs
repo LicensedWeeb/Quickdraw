@@ -73,9 +73,9 @@ public class GenerateRandomItem : MonoBehaviour
                             Destroy(playerPowerups.powerupObj);
                         }
                         playerPowerups.powerupObj = itemArray.itemOptions[i].item;  // Moved this here to avoid issues with
-                       
                         if(playerPowerups.handBone != null)     // Spawns object and parents it to hand
                         {
+                            Debug.LogWarning( playerPowerups.powerupObj.name + " Has been spawned");
                             playerPowerups.powerupObj = Instantiate(playerPowerups.powerupObj, playerPowerups.handBone.transform);
                             Rigidbody body = playerPowerups.powerupObj.GetComponent<Rigidbody>();
                             Collider collider = playerPowerups.powerupObj.GetComponent<Collider>();
@@ -84,6 +84,8 @@ public class GenerateRandomItem : MonoBehaviour
                                 body.isKinematic = true;
                                 collider.enabled = false;
                             }
+                            playerPowerups.powerupObj.transform.localPosition = Vector3.zero;
+
                         }
                         break;
                     }   

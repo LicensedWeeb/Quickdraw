@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4629537178424187590}
   - component: {fileID: 6238427662979079627}
   - component: {fileID: 6420357618294943713}
-  - component: {fileID: 5770971029073348892}
+  - component: {fileID: -6855496603631773977}
   m_Layer: 0
   m_Name: ItemBox
   m_TagString: Untagged
@@ -56,6 +56,8 @@ MonoBehaviour:
       chanceToGet: 33
     - item: {fileID: 1117155239355949967, guid: 904f3ba6b03799f4fb5276cc3fa38d5d, type: 3}
       chanceToGet: 33
+    - item: {fileID: 7259270212743376188, guid: f856111ee3018f3458e6a5c1fcaffd3d, type: 3}
+      chanceToGet: 33
   playerPrefab: {fileID: 7372480515013230141, guid: 03d23c0f8e86c604996c80a0c0b6b688, type: 3}
 --- !u!65 &6420357618294943713
 BoxCollider:
@@ -78,7 +80,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &5770971029073348892
+--- !u!54 &-6855496603631773977
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

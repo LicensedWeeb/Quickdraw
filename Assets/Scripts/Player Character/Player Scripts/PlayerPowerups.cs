@@ -13,7 +13,7 @@ public class PlayerPowerups : MonoBehaviour
     public GameObject slowDrawPrefab;
     [SerializeField] private GameObject dashPrefab;
     [SerializeField] private GameObject playerPrefab;
-    public GameObject handBone;
+    [HideInInspector] public GameObject handBone;
     [SerializeField] private GameObject projectileSpawnPoint;
 
     [SerializeField] private float dynamitePropulsion = 20.0f;
@@ -27,6 +27,8 @@ public class PlayerPowerups : MonoBehaviour
     [SerializeField] private float quickDrawForce = 6.0f;
     [SerializeField] private float dashForce = 6.0f;
 
+    public string currentRigName = "CowgirlRig";
+
     PlayerMovement body;
     CameraManager cameraManager;
 
@@ -36,47 +38,61 @@ public class PlayerPowerups : MonoBehaviour
     {
         body = GetComponent<PlayerMovement>();
         cameraManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
+        Transform transform = body.model.transform.Find( currentRigName + "/MCH-torso.parent/torso/MCH-spine.002/spine_fk.002/MCH-spine.003/spine_fk.003/tweak_spine.003/ORG-spine.003/ORG-shoulder.L/DEF-upper_arm.L/DEF-upper_arm.L.001/DEF-forearm.L/DEF-forearm.L.001/DEF-hand.L/ORG-palm.01.L/DEF-palm.01.L/PowerupHolder");
+        if(transform != null && transform.gameObject != null)
+        {
+            Debug.LogWarning("AHHHHHHHH");
+            handBone = transform.gameObject;
+        }
     }
 
     public void UseAbility(InputAction.CallbackContext context)
     {
-        if (!context.started)
-            return;
-        if (context.performed && powerupObj != null)
+        if (context.started && powerupObj != null)
         {
+            Debug.LogWarning("Horgles");
             if (powerupObj == goldenNuggetPrefab)   // Fully functional
             {
                 isNuggetTime = true;
                 goldenNuggetTimer = goldenNuggetTime;
+                Debug.LogWarning("Nurget");
+
             }
             else if (powerupObj == quickDrawPrefab)
             {
+                Debug.LogWarning("quick draw");
                 body.AddImpulse(Vector3.Normalize(-transform.forward - transform.up) * quickDrawForce * body.mass);
             }
             else if (powerupObj == dashPrefab)
             {
+                Debug.LogWarning("darsh");
                 body.AddImpulse(transform.forward * dashForce * body.mass); // Might need to just make this 
             }
-            else if (powerupObj == slowDrawPrefab)
+            else if (powerupObj == slowDrawPrefab && !isLockingOn)
             {
+                Debug.LogWarning("lorcking on");
                 isLockingOn = true;
                 lockOnTimer = lockOnTime;
                 return;
             }
             else if (powerupObj == dynamitePrefab && projectileSpawnPoint != null)
             {
-                if(handBone != null)
+                Debug.LogWarning("dyrnamite");
+                if (handBone != null)
                     handBone.transform.DetachChildren();
                 powerupObj.transform.position = projectileSpawnPoint.transform.position;
+                DynamiteExplosion explosion = powerupObj.GetComponent<DynamiteExplosion>();
                 
                 Rigidbody body = powerupObj.GetComponent<Rigidbody>();
                 Collider collider = powerupObj.GetComponent<Collider>();
                 
-                if (body != null && collider != null)
+                if (body != null && collider != null && explosion != null)
                 {
                     collider.enabled = true;
                     body.isKinematic = false;
                     body.AddForce(transform.forward * dynamitePropulsion, ForceMode.Impulse);
+                    explosion.IsExploding = true;
+                    explosion.explosionTimer = explosion.explosionTime;
                 }
                 powerupObj = null;
                 return;
@@ -108,7 +124,6 @@ public class PlayerPowerups : MonoBehaviour
                     handBone.transform.DetachChildren();
                     Destroy(powerupObj);
                 }
-                powerupObj = null;
             }
         }
     }
@@ -138,7 +153,8 @@ public class PlayerPowerups : MonoBehaviour
                 isLockingOn = false;    // Shouldn't work with 
                 int placementAhead = cameraManager.FindPlayer(gameObject).placement - 1;
                 if (placementAhead > 0)
-                    ShootBullet(cameraManager.FindPlayer(placementAhead).reference.transform.position); 
+                    ShootBullet(cameraManager.FindPlayer(placementAhead).reference.transform.position);
+                powerupObj = null;
             }
         }
        

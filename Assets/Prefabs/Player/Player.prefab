@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5443072589961180689
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8371900812177171744}
+  m_Layer: 0
+  m_Name: projectileSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8371900812177171744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5443072589961180689}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2701726091381235778}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7372480515013230141
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,7 +43,6 @@ GameObject:
   - component: {fileID: 3595318254177737008}
   - component: {fileID: 1493495240809986087}
   - component: {fileID: 3377090713526599342}
-  - component: {fileID: 6437615336256629767}
   - component: {fileID: 5258456383794730682}
   - component: {fileID: 5224746337691182629}
   - component: {fileID: 2169368392656656460}
@@ -39,6 +69,7 @@ Transform:
   m_Children:
   - {fileID: 8992764841893511617}
   - {fileID: 937901331675723541}
+  - {fileID: 8371900812177171744}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &3595318254177737008
@@ -132,13 +163,13 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Slide[/Keyboard/leftCtrl]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 5224746337691182629}
+        m_TargetAssemblyTypeName: PlayerPowerups, Assembly-CSharp
+        m_MethodName: UseAbility
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -241,33 +272,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &6437615336256629767
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7372480515013230141}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 120
-  m_CollisionDetection: 0
 --- !u!136 &5258456383794730682
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -304,15 +308,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPowerups
   powerupObj: {fileID: 0}
-  goldenNuggetPrefab: {fileID: 7372480515013230141}
+  goldenNuggetPrefab: {fileID: 3439752650092939422, guid: 8c2003f4185d98e44aaa24a79165cc9e, type: 3}
   quickDrawPrefab: {fileID: 441489349393219906, guid: 25463f1c2a6d15c4eadc9ba8cd775f29, type: 3}
-  slowDrawPrefab: {fileID: 2108332026127375926, guid: 5ca47e524b870bf4a981f274588fd3f9, type: 3}
-  dashPrefab: {fileID: 0}
+  dynamitePrefab: {fileID: 7199444200745628419, guid: f8da5b30b09cd774199a77e3ffc1b2f1, type: 3}
+  slowDrawPrefab: {fileID: 1117155239355949967, guid: 904f3ba6b03799f4fb5276cc3fa38d5d, type: 3}
+  dashPrefab: {fileID: 7259270212743376188, guid: f856111ee3018f3458e6a5c1fcaffd3d, type: 3}
   playerPrefab: {fileID: 7372480515013230141}
+  handBone: {fileID: 0}
+  projectileSpawnPoint: {fileID: 5443072589961180689}
+  dynamitePropulsion: 20
   goldenNuggetTime: 1
+  isNuggetTime: 0
   lockOnTime: 1
-  quickDrawForce: 6
-  dashForce: 6
+  quickDrawForce: 20
+  dashForce: 200
 --- !u!114 &2169368392656656460
 MonoBehaviour:
   m_ObjectHideFlags: 0

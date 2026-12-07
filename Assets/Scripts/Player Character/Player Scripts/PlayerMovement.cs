@@ -106,6 +106,7 @@ public class PlayerMovement : MonoBehaviour
         startYScale = playerObj.localScale.y;
         slideYScale = playerObj.localScale.y * 0.5f;
         currentSlideSpeed = slideSpeed;
+        
     }
     private void Update()
     {

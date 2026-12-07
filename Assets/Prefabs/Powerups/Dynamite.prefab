@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.549801
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.000000015675198
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.261839
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -51,6 +51,18 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
       propertyPath: m_Name
       value: Dynamite
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378825625902822034, guid: 0809a786816d32b4fa5924775013f6b4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -91,8 +103,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   explosionTime: 1
+  explosionTimer: 0
   explosionRadius: 1
-  explosionImpulse: 10
+  explosionImpulse: 1
+  IsExploding: 0
   cameraManager: {fileID: 0}
 --- !u!54 &341033325073840688
 Rigidbody:
