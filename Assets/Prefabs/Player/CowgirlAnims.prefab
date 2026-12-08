@@ -24,12 +24,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 508895418884537876}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.1697521, y: 0.22054377, z: -0.08977374, w: 0.9562873}
-  m_LocalPosition: {x: 0.010238083, y: -0.085495904, z: 0.010808891}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5467413124075366806}
+  m_Father: {fileID: 7454609615032587129}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2718944080540735987
 PrefabInstance:
@@ -126,7 +126,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -1271274617295982491, guid: a427d41f99aacbf48aa8aad4b3331d7d, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 4814267524976904842, guid: a427d41f99aacbf48aa8aad4b3331d7d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8619298002655634346}
     m_AddedComponents:
@@ -316,8 +316,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JointData
   PowerupJoint: {fileID: 508895418884537876}
---- !u!4 &5467413124075366806 stripped
+--- !u!4 &7454609615032587129 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -1271274617295982491, guid: a427d41f99aacbf48aa8aad4b3331d7d, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4814267524976904842, guid: a427d41f99aacbf48aa8aad4b3331d7d, type: 3}
   m_PrefabInstance: {fileID: 2718944080540735987}
   m_PrefabAsset: {fileID: 0}
