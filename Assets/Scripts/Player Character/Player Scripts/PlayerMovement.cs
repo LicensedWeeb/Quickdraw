@@ -64,6 +64,8 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float grappleTimer = 0f;
 
+    [SerializeField] private float grappleSpeed = 10f;
+
     [SerializeField] private float maxGrappleTime = 0.1f;
 
     private Vector3 grapplePoint;
@@ -76,7 +78,11 @@ public class PlayerMovement : MonoBehaviour
 
     public LineRenderer grappleLineRenderer;
 
-    [SerializeField] private float grappleVelocity;
+    [SerializeField] private float grappleAcceleration = 40f;
+    [SerializeField] private float maxGrappleSpeed = 30f;
+    [SerializeField] private float grappleStopDistance = 2f;
+
+    [SerializeField] private Vector3 grappleVelocity;
 
     [Header("Stun")]
     [HideInInspector] public bool isStunned = false;
@@ -118,7 +124,6 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         applyMovement();
-        grappleHook(new InputAction.CallbackContext());
         if (isSliding == true)
         {
             slideTimer += Time.deltaTime;
@@ -144,20 +149,38 @@ public class PlayerMovement : MonoBehaviour
             slideCooldownTimer -= Time.deltaTime;
         }
 
-        if (isGrappling == true)
+        if (isGrappling)
         {
-            grappleTimer += Time.deltaTime;
+            Vector3 direction = (grapplePoint - transform.position).normalized;
+
+            // Accelerate towards grapple point
+            AddAccel(direction * grappleAcceleration);
+
+            // Limit maximum velocity
+            PhysVel = Vector3.ClampMagnitude(PhysVel, maxGrappleSpeed);
+
+            // Update grapple line
             grappleLineRenderer.SetPosition(0, transform.position);
-            characterController.Move((grapplePoint - transform.position).normalized * grappleVelocity * Time.deltaTime);
+
+            // Stop grappling when close enough
+            if (Vector3.Distance(transform.position, grapplePoint) <= grappleStopDistance)
+            {
+                isGrappling = false;
+                grappleLineRenderer.enabled = false;
+            }
 
             if (grappleTimer >= maxGrappleTime)
             {
                 isGrappling = false;
                 grappleTimer = 0f;
+                characterController.Move(grappleVelocity * Time.deltaTime);
+
+                grappleVelocity = Vector3.Lerp(grappleVelocity, Vector3.zero, grappleDelay * Time.deltaTime);
             }
 
 
         }
+
         if (isStunned)
         {
             if (stunTimer > 0.0f)
