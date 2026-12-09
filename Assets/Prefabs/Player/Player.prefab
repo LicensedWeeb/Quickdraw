@@ -308,12 +308,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPowerups
   powerupObj: {fileID: 0}
-  slowDrawPrefab: {fileID: 1117155239355949967, guid: 904f3ba6b03799f4fb5276cc3fa38d5d, type: 3}
   handBone: {fileID: 0}
   projectileSpawnPoint: {fileID: 5443072589961180689}
   dynamitePropulsion: 6
   goldenNuggetTime: 1
   isNuggetTime: 0
+  isLockingOn: 0
   lockOnTime: 1
   quickDrawForce: 20
   dashForce: 200
