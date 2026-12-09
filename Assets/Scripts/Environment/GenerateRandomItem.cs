@@ -66,7 +66,28 @@ public class GenerateRandomItem : MonoBehaviour
                    RandNum -= itemArray.itemOptions[i].chanceToGet;
                     if(RandNum <= 0)
                     {
+                        if (playerPowerups.powerupObj != null && playerPowerups.powerupObj.CompareTag("Slow Draw") && playerPowerups.isLockingOn)
+                            break;
+                        if(playerPowerups.powerupObj != null && playerPowerups.handBone != null)
+                        {
+                            Debug.LogWarning("Destroyed by Item Box?");
+                            Destroy(playerPowerups.powerupObj);
+                        }
                         playerPowerups.powerupObj = itemArray.itemOptions[i].item;  // Moved this here to avoid issues with
+                        if(playerPowerups.handBone != null)     // Spawns object and parents it to hand
+                        {
+                            Debug.LogWarning( playerPowerups.powerupObj.name + " Has been spawned");
+                            playerPowerups.powerupObj = Instantiate(playerPowerups.powerupObj, playerPowerups.handBone.transform);
+                            Rigidbody body = playerPowerups.powerupObj.GetComponent<Rigidbody>();
+                            Collider collider = playerPowerups.powerupObj.GetComponent<Collider>();
+                            if(body != null && collider != null)
+                            {
+                                body.isKinematic = true;
+                                collider.enabled = false;
+                            }
+                            playerPowerups.powerupObj.transform.localPosition = Vector3.zero;
+
+                        }
                         break;
                     }   
                 }
