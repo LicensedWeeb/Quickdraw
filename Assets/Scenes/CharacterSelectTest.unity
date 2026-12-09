@@ -710,7 +710,10 @@ MonoBehaviour:
   CurrentPlayer: {fileID: 0}
   playerNum: 0
   characterModels:
-  - {fileID: 940991632600527478, guid: 9c71eb421f8ce5749a06b22b8d6c0a23, type: 3}
+  - {fileID: 2988922225912259746, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
+  - {fileID: 328107960303516545, guid: 05f6957285c89684a85cdae499b9597e, type: 3}
+  - {fileID: 1350834114405675751, guid: b16f2fdedb0ea5b4b8b66b7b92dcb051, type: 3}
+  - {fileID: 7988286732362475530, guid: 271f827d284661e499bf1c5d404b1760, type: 3}
   nextBtn: {fileID: 0}
   selectUI: {fileID: 472662671}
 --- !u!1 &511241521
@@ -823,7 +826,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 344, y: -368}
+  m_AnchoredPosition: {x: 622, y: -462}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &744772392
@@ -1640,7 +1643,7 @@ GameObject:
   - component: {fileID: 1385017139}
   - component: {fileID: 1385017138}
   m_Layer: 5
-  m_Name: CharacterSelectCanvas
+  m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
