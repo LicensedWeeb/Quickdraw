@@ -76,6 +76,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ProspectorAnims
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 6565992769210125877, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -90,9 +94,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1160230247804546113}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2862964551679213060}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
       insertIndex: -1
@@ -103,29 +104,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
   m_PrefabInstance: {fileID: 2197274661483188150}
   m_PrefabAsset: {fileID: 0}
---- !u!136 &1160230247804546113
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1350834114405675751}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 18.755074
-  m_Height: 101.42721
-  m_Direction: 1
-  m_Center: {x: 0, y: 43.59118, z: 0}
 --- !u!120 &2862964551679213060
 LineRenderer:
   serializedVersion: 3
