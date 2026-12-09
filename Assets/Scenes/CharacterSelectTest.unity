@@ -1757,7 +1757,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24402b809c15c7f4fa001bd0a11b7855, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OffScreenHandler
-  tumbleWeed: {fileID: 4766557516579037214, guid: ee4cbda260d00ba4ebe7031bc3d2d90b, type: 3}
+  tumbleWeed: {fileID: 5313393756683462153, guid: ef2d14ceb8fb191428a769a42fb607bd, type: 3}
   destination: {fileID: 1055157647}
 --- !u!1 &1287462010
 GameObject:
