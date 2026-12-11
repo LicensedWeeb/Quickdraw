@@ -1,21 +1,35 @@
+using TMPro;
 using Unity.Multiplayer.PlayMode;
 using UnityEngine;
-using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using static PlayerMovement;
 public class CharacterSelect : MonoBehaviour
 {
     private CameraManager camManager;
 
+    [Header("Character Select")]
     public GameObject CurrentPlayer;
     [SerializeField] private int playerNum;
     [SerializeField] private GameObject[] characterModels;
-    [SerializeField] private TMP_Text nextBtn;
     [SerializeField] private GameObject selectUI;
+
+    [Header("Ready Players")]
+    [SerializeField] private TextMeshProUGUI playerCountTxt;
+    [SerializeField] private Image nextBtn;
+    [SerializeField] private Sprite[] nextBtnSprites;
+
+    [Header("Skin Select")]
+    public int currentSkin;
+    private int selectedCharacter;
+    [SerializeField] private TextMeshProUGUI skinNameTxt;
+    [SerializeField] private Skins[] characterSkins;
 
     private void Start()
     {
         camManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
         Time.timeScale = 0f;
+        nextBtn.sprite = nextBtnSprites[0];
     }
 
     private void Update()
@@ -24,29 +38,43 @@ public class CharacterSelect : MonoBehaviour
         {
             CurrentPlayer = camManager.players[playerNum].reference;
         }
+
+        playerCountTxt.text = playerNum + "/" + camManager.players.Count;
     }
 
     public void CowGirl()
     {
         SpawnPrefab(0);
+        selectedCharacter = 0;
+        currentSkin = 0;
+        UpdateSkinName();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Cowgirl";
     }
 
     public void Outlaw()
     {
         SpawnPrefab(1);
+        selectedCharacter = 1;
+        currentSkin = 0;
+        UpdateSkinName();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Outlaw";
     }
 
     public void Prospector()
     {
         SpawnPrefab(2);
+        selectedCharacter = 2;
+        currentSkin = 0;
+        UpdateSkinName();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Prospector";
     }
 
     public void Barkeeper()
     {
         SpawnPrefab(3);
+        selectedCharacter = 3;
+        currentSkin = 0;
+        UpdateSkinName();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Barkeeper";
     }
 
@@ -70,19 +98,62 @@ public class CharacterSelect : MonoBehaviour
 
                 if (playerNum >= camManager.players.Count)
                 {
-                    nextBtn.text = "Start";
+                    nextBtn.sprite = nextBtnSprites[1];
                 }
                 else
                 {
                     CurrentPlayer = camManager.players[playerNum].reference;
+                    nextBtn.sprite = nextBtnSprites[0];
                 }
             }
             else
             {
                 Time.timeScale = 1f;
                 selectUI.SetActive(false);
-                
             }
         }
+    }
+
+    public void NextSkin()
+    {
+        if (currentSkin > 2)
+        {
+            currentSkin = 0;
+            UpdateSkinName();            
+        }
+        else
+        {
+            currentSkin++;
+            UpdateSkinName();
+        }
+
+        CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<Animator>().SetInteger("CurrentSkin", currentSkin);
+    }
+
+    public void PreviousSkin()
+    {
+        if (currentSkin < 1)
+        {
+            currentSkin = 3;
+            UpdateSkinName();
+        }
+        else
+        {
+            currentSkin--;
+            UpdateSkinName();
+        }
+
+        CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<Animator>().SetInteger("CurrentSkin", currentSkin);
+    }
+
+    private void UpdateSkinName()
+    {
+        skinNameTxt.text = characterSkins[selectedCharacter].name[currentSkin];
+    }
+
+    [System.Serializable]
+    public struct Skins
+    {
+        public string[] name;
     }
 }

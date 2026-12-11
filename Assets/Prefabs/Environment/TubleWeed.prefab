@@ -127,4 +127,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TumbleWeed
   target: {fileID: 0}
   player: {fileID: 0}
-  speed: 4
+  speed: 0.4
