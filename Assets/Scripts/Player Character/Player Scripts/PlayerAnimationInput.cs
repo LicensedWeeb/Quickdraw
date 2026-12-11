@@ -17,6 +17,7 @@ public class PlayerAnimationInput : MonoBehaviour
         if(playerMovement != null && animator != null)
         {
             animator.SetBool("isGrounded", playerMovement.isGrounded());
+            animator.SetBool("isSliding", playerMovement.isSliding);
 
             if (playerMovement.Input.x < 0)
             {
