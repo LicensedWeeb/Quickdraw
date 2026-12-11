@@ -54,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
     private float slideCooldownTimer = 0f;
 
     [SerializeField] private Transform playerObj;
-    private bool isSliding;
+    public bool isSliding;
     public float slideYScale = 0.5f;
     private float startYScale = 1f;
 
