@@ -52,7 +52,7 @@ public class PlayerPowerups : MonoBehaviour
             else if (powerupObj.CompareTag("Quick Draw"))
             {
                 Debug.LogWarning("quick draw");
-                body.AddImpulse(Vector3.Normalize(-transform.forward - transform.up) * quickDrawForce * body.mass);
+                body.AddImpulse(Vector3.Normalize(transform.forward + transform.up) * quickDrawForce * body.mass);
             }
             else if (powerupObj.CompareTag("Dash"))
             {

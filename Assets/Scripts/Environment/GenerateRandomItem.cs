@@ -85,7 +85,7 @@ public class GenerateRandomItem : MonoBehaviour
                                 body.isKinematic = true;
                                 collider.enabled = false;
                             }
-                            playerPowerups.powerupObj.transform.localPosition = Vector3.zero;
+                            //playerPowerups.powerupObj.transform.localPosition = Vector3.zero;
 
                         }
                         break;

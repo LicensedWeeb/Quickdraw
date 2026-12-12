@@ -55,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private Transform playerObj;
     public bool isSliding;
-    public float slideYScale = 0.5f;
+    public float slideYScaleMult = 0.5f;
     private float startYScale = 1f;
 
     [Header("Grapple Hook Variables")]
@@ -109,8 +109,7 @@ public class PlayerMovement : MonoBehaviour
             invMass = 1/mass;
         }
         SelectedCharacter = "Cowgirl";
-        startYScale = playerObj.localScale.y;
-        slideYScale = playerObj.localScale.y * 0.5f;
+        startYScale = transform.localScale.y;
         currentSlideSpeed = slideSpeed;
         
     }
@@ -135,11 +134,13 @@ public class PlayerMovement : MonoBehaviour
             {
                 isSliding = false;
                 slideTimer = 0f;
-                playerObj.localScale = new Vector3(playerObj.localScale.x, startYScale, playerObj.localScale.z);
+                transform.localScale = new Vector3(transform.localScale.x, startYScale, transform.localScale.z);
+                playerObj.localScale = new Vector3(playerObj.localScale.x, playerObj.localScale.y * slideYScaleMult, playerObj.localScale.z);
                 characterController.Move(transform.up * characterController.height);
-                characterController.height *= 2;
+                characterController.height *= 1/slideYScaleMult;
                 slideCooldownTimer = slideCooldown;
                 currentSlideSpeed = slideSpeed;
+                
                 Debug.Log("Stop Sliding");
 
             }
@@ -266,9 +267,11 @@ public class PlayerMovement : MonoBehaviour
         if (context.started && slideCooldownTimer <= 0.0f && slideTimer < maxSlideTime && isGrounded())
         {
             isSliding = true;
-            playerObj.localScale = new Vector3(playerObj.localScale.x, slideYScale, playerObj.localScale.z);
-            characterController.height *= 0.5f;
-            characterController.Move(-transform.up * characterController.height);
+            transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y * slideYScaleMult, transform.localScale.z);
+            playerObj.localScale = new Vector3(playerObj.localScale.x, playerObj.localScale.y * 1/slideYScaleMult, playerObj.localScale.z);
+
+            characterController.height *= slideYScaleMult;
+            characterController.Move(-transform.up * characterController.height*slideYScaleMult);
             characterController.Move(direction * movement.currentSpeed * slideSpeed * Time.deltaTime);
         }
  
