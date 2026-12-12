@@ -25,7 +25,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Bullshit")]
     public Vector2 Input;
-    private CharacterController characterController;
+    [HideInInspector] public CharacterController characterController;
     private Vector3 direction;
 
     private Rigidbody rb;
@@ -53,7 +53,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float slideCooldown = 0.2f;
     private float slideCooldownTimer = 0f;
 
-    [SerializeField] private Transform playerObj;
     public bool isSliding;
     public float slideYScaleMult = 0.5f;
     private float startYScale = 1f;
@@ -111,7 +110,6 @@ public class PlayerMovement : MonoBehaviour
         SelectedCharacter = "Cowgirl";
         startYScale = transform.localScale.y;
         currentSlideSpeed = slideSpeed;
-        
     }
     private void Update()
     {
@@ -122,6 +120,8 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!characterController.enabled)   // Impulse and accel could baloon if re-enabled
+            return;
         applyMovement();
         if (isSliding == true)
         {
@@ -135,7 +135,7 @@ public class PlayerMovement : MonoBehaviour
                 isSliding = false;
                 slideTimer = 0f;
                 transform.localScale = new Vector3(transform.localScale.x, startYScale, transform.localScale.z);
-                playerObj.localScale = new Vector3(playerObj.localScale.x, playerObj.localScale.y * slideYScaleMult, playerObj.localScale.z);
+                model.transform.localScale = new Vector3(model.transform.localScale.x, model.transform.localScale.y * slideYScaleMult, model.transform.localScale.z);
                 characterController.Move(transform.up * characterController.height);
                 characterController.height *= 1/slideYScaleMult;
                 slideCooldownTimer = slideCooldown;
@@ -268,7 +268,7 @@ public class PlayerMovement : MonoBehaviour
         {
             isSliding = true;
             transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y * slideYScaleMult, transform.localScale.z);
-            playerObj.localScale = new Vector3(playerObj.localScale.x, playerObj.localScale.y * 1/slideYScaleMult, playerObj.localScale.z);
+            model.transform.localScale = new Vector3(model.transform.localScale.x, model.transform.localScale.y * 1/slideYScaleMult, model.transform.localScale.z);
 
             characterController.height *= slideYScaleMult;
             characterController.Move(-transform.up * characterController.height*slideYScaleMult);

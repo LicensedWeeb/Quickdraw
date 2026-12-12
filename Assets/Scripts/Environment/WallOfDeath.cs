@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -43,7 +44,12 @@ public class WallOfDeath : MonoBehaviour
         if (other.CompareTag("Player") && DisabledPoint != null)
         {
             other.gameObject.transform.position = DisabledPoint.transform.position;
-            other.gameObject.SetActive(false);
+            PlayerMovement playerMovement = other.gameObject.GetComponent<PlayerMovement>();
+            if (playerMovement != null)
+            {
+                playerMovement.characterController.enabled = false;
+                playerMovement.model.SetActive(false);
+            }
 
             if(camManager != null)
             {
