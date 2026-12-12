@@ -13,6 +13,7 @@ public class CharacterSelect : MonoBehaviour
     [SerializeField] private int playerNum;
     [SerializeField] private GameObject[] characterModels;
     [SerializeField] private GameObject selectUI;
+    [SerializeField] private PlayerPointers[] playerPointers;
 
     [Header("Ready Players")]
     [SerializeField] private TextMeshProUGUI playerCountTxt;
@@ -48,6 +49,7 @@ public class CharacterSelect : MonoBehaviour
         selectedCharacter = 0;
         currentSkin = 0;
         UpdateSkinName();
+        UpdatePointer();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Cowgirl";
     }
 
@@ -57,6 +59,7 @@ public class CharacterSelect : MonoBehaviour
         selectedCharacter = 1;
         currentSkin = 0;
         UpdateSkinName();
+        UpdatePointer();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Outlaw";
     }
 
@@ -66,6 +69,7 @@ public class CharacterSelect : MonoBehaviour
         selectedCharacter = 2;
         currentSkin = 0;
         UpdateSkinName();
+        UpdatePointer();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Prospector";
     }
 
@@ -75,6 +79,7 @@ public class CharacterSelect : MonoBehaviour
         selectedCharacter = 3;
         currentSkin = 0;
         UpdateSkinName();
+        UpdatePointer();
         CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Barkeeper";
     }
 
@@ -86,6 +91,16 @@ public class CharacterSelect : MonoBehaviour
         CurrentPlayer.GetComponent<PlayerMovement>().model.transform.position = CurrentPlayer.GetComponent<PlayerMovement>().modelPos.position;
         CurrentPlayer.GetComponent<PlayerMovement>().grappleLineRenderer = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<LineRenderer>();
         CurrentPlayer.GetComponent<PlayerAnimationInput>().animator = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<Animator>();
+    }
+
+    void UpdatePointer()
+    {
+        for (int i = 0; i < playerPointers.Length; i++)
+        {
+            playerPointers[i].pointers[playerNum].SetActive(false);
+        }
+
+        playerPointers[selectedCharacter].pointers[playerNum].SetActive(true);
     }
 
     public void NextPlayer()
@@ -155,5 +170,11 @@ public class CharacterSelect : MonoBehaviour
     public struct Skins
     {
         public string[] name;
+    }
+
+    [System.Serializable]
+    public struct PlayerPointers
+    {
+        public GameObject[] pointers;
     }
 }
