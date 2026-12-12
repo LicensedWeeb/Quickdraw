@@ -15,7 +15,7 @@ public class PlayerPowerups : MonoBehaviour
     [SerializeField] private float goldenNuggetTime = 1.0f;
     private float goldenNuggetTimer = 0.0f;
     [HideInInspector] public bool isNuggetTime = false;
-    [HideInInspector] public bool isLockingOn;
+    [HideInInspector] public bool isLockingOn = false;
     [SerializeField] private float lockOnTime = 1.0f;
     private float lockOnTimer = 0.0f;
     [SerializeField] private float quickDrawForce = 6.0f;
@@ -32,10 +32,8 @@ public class PlayerPowerups : MonoBehaviour
         cameraManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
         JointData joint = body.model.GetComponent<JointData>();
         if (joint != null)
-        {
-            Debug.LogWarning("AHHHHHHHH");
             handBone = joint.PowerupJoint;
-        }
+       
     }
 
     public void UseAbility(InputAction.CallbackContext context)
@@ -103,6 +101,7 @@ public class PlayerPowerups : MonoBehaviour
     {
         Vector3 RayDisplacement = PlayerPos - transform.position;
         RaycastHit hit;
+        Debug.DrawRay(transform.position, RayDisplacement, Color.darkRed, 2.0f);
         if(Physics.Raycast(transform.position, RayDisplacement.normalized, out hit, RayDisplacement.magnitude) && hit.collider.gameObject.CompareTag("Player"))
         {
             PlayerMovement PlayerScript = hit.collider.gameObject.GetComponent<PlayerMovement>();   
@@ -111,11 +110,6 @@ public class PlayerPowerups : MonoBehaviour
             {
                 PlayerScript.isStunned = true;
                 PlayerScript.stunTimer = PlayerScript.stunTime;
-                if (handBone != null && powerupObj != null)
-                {
-                    handBone.transform.DetachChildren();
-                    Destroy(powerupObj);
-                }
             }
         }
     }
@@ -136,6 +130,7 @@ public class PlayerPowerups : MonoBehaviour
         }
         if (isLockingOn)
         {
+
             if (lockOnTimer > 0.0f)
             {
                 lockOnTimer -= Time.fixedDeltaTime;
@@ -144,8 +139,14 @@ public class PlayerPowerups : MonoBehaviour
             {
                 isLockingOn = false;    // Shouldn't work with 
                 int placementAhead = cameraManager.FindPlayer(gameObject).placement - 1;
-                if (placementAhead > 0)
+
+                if (placementAhead > 0 && !cameraManager.FindPlayer(placementAhead).isLocked)
                     ShootBullet(cameraManager.FindPlayer(placementAhead).reference.transform.position);
+                if (handBone != null && powerupObj != null)
+                {
+                    handBone.transform.DetachChildren();
+                    Destroy(powerupObj);
+                }
                 powerupObj = null;
             }
         }

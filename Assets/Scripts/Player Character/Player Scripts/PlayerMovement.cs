@@ -264,7 +264,7 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("Sliding");
 
 
-        if (context.started && slideCooldownTimer <= 0.0f && slideTimer < maxSlideTime && isGrounded())
+        if (context.started && slideCooldownTimer <= 0.0f && !isSliding && isGrounded())
         {
             isSliding = true;
             transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y * slideYScaleMult, transform.localScale.z);
@@ -285,7 +285,7 @@ public class PlayerMovement : MonoBehaviour
         if (context.started)
         {
             RaycastHit hit;
-            Debug.DrawRay(transform.position, (transform.forward + transform.up) * 100f, Color.red, 2f);
+            Debug.DrawRay(transform.position, (transform.forward + transform.up) * maxGrappleDistance, Color.red, 2f);
             if (Physics.Raycast(transform.position, (transform.forward + transform.up), out hit, maxGrappleDistance))
             {
                 isGrappling = true;
