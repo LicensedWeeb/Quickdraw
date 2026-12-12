@@ -91,8 +91,8 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Physics Integration")]
     private Vector3 PhysVel = Vector3.zero;
-    private Vector3 PhysAccel = Vector3.zero;
-    private Vector3 PhysImpulse = Vector3.zero;
+    private Vector3 physAccel = Vector3.zero;
+    private Vector3 physImpulse = Vector3.zero;
     public float mass = 2;
     private float invMass = 0;
     [SerializeField] private float dragCoeff = 0.5f;
@@ -121,7 +121,11 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         if (!characterController.enabled)   // Impulse and accel could baloon if re-enabled
+        {
+            physAccel = Vector3.zero;
+            physImpulse = Vector3.zero;
             return;
+        }
         applyMovement();
         if (isSliding == true)
         {
@@ -299,11 +303,11 @@ public class PlayerMovement : MonoBehaviour
 
     void IntegrateVel(float DeltaTime)
       {
-           PhysVel += PhysImpulse * invMass;
+           PhysVel += physImpulse * invMass;
 
           Vector3 NewDisp = Vector3.zero;
 
-          PhysVel += PhysAccel * DeltaTime;
+          PhysVel += physAccel * DeltaTime;
           NewDisp = PhysVel * DeltaTime;
 
           NewDisp = new Vector3(NewDisp.x, NewDisp.y, 0.0f).normalized * NewDisp.magnitude;
@@ -317,20 +321,20 @@ public class PlayerMovement : MonoBehaviour
               PhysVel = Vector3.zero; // cancels out all velocity after hitting the ground 
           }
 
-          PhysAccel = Vector3.zero;
-          PhysImpulse = Vector3.zero;
+          physAccel = Vector3.zero;
+          physImpulse = Vector3.zero;
       }
       public void AddAccel(Vector3 Accel)
       {
-          PhysAccel += Accel;
+          physAccel += Accel;
       }
       public void AddForce(Vector3 Force)
       {
-          PhysAccel += Force*invMass;
+          physAccel += Force*invMass;
       }
       public void AddImpulse(Vector3 Impulse)
       {
-          PhysImpulse += Impulse;
+          physImpulse += Impulse;
       }
     private IEnumerator resetJumps()
     {
