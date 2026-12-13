@@ -3,7 +3,14 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Dynamite
+  - Dash
+  - Slow Draw
+  - Golden Nugget
+  - Quick Draw
+  - dash
+  - CrossBow
   layers:
   - Default
   - TransparentFX

@@ -1,4 +1,6 @@
 using System;
+using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 
 public class WallOfDeath : MonoBehaviour
@@ -7,6 +9,8 @@ public class WallOfDeath : MonoBehaviour
     [SerializeField] private GameObject objective;
     [SerializeField] private AnimationCurve MovementMult;
     private Vector3 StartLoc;
+    [SerializeField] private GameObject DisabledPoint;
+    CameraManager camManager;
 
     [SerializeField] private float[] DebugRatios;
 
@@ -14,6 +18,11 @@ public class WallOfDeath : MonoBehaviour
     void Start()
     {
         StartLoc = transform.position;
+        if(DisabledPoint == null && objective != null)
+        {
+            DisabledPoint = objective;
+        }
+        camManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
     }
 
 
@@ -32,9 +41,32 @@ public class WallOfDeath : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && DisabledPoint != null)
         {
-            Destroy(other.gameObject);
+            other.gameObject.transform.position = DisabledPoint.transform.position;
+            PlayerMovement playerMovement = other.gameObject.GetComponent<PlayerMovement>();
+            if (playerMovement != null)
+            {
+                playerMovement.characterController.enabled = false;
+                playerMovement.model.SetActive(false);
+            }
+
+            if(camManager != null)
+            {
+                CameraManager.player deadPlayer = camManager.FindPlayer(other.gameObject);
+                if (deadPlayer.reference != null)
+                {
+                    for(int i = 0; i < camManager.players.Count; ++i)
+                    {
+                        if (camManager.players[i].placement == deadPlayer.placement)
+                        {
+                            deadPlayer.isLocked = true; // Locks player placement
+                            camManager.players[i] = deadPlayer;
+                        }
+                    }
+                }
+            }
+            //Destroy(other.gameObject);
         }
     }
 

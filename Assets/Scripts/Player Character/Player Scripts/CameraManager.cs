@@ -22,6 +22,8 @@ public class CameraManager : MonoBehaviour
             // Added -1 so it doesn't go to last element as it already does thrpough + 1
             for (int j = 0; j < players.Count - 1; ++j) // Could add dist val to player struct to avoid multiple overlapping Dist calcs
             {
+                if (players[j].isLocked || players[j + 1].isLocked)
+                    continue;
                 if ((players[j].reference.transform.position - Objective.transform.position).magnitude > (players[j + 1].reference.transform.position - Objective.transform.position).magnitude)
                 {
                     swappingPlayer = players[j]; 
@@ -30,19 +32,22 @@ public class CameraManager : MonoBehaviour
                 }
             }
         }
-        for(int i = 0; i < players.Count; ++i)
+        for(int i = players.Count - 1; i >= 0; --i)  // Goes backwards so that the one closest to the objective is followed
         {
+            if (players[i].isLocked)
+                continue;
             player structToChange = players[i];
             structToChange.placement = i + 1;
             players[i] = structToChange;
+            cam.Follow = players[i].reference.transform;
         }
-  
-        cam.Follow = players[0].reference.transform;
+        if(cam.Follow == null)
+            cam.Follow = Objective.transform;
     }
 
     public void AddPlayer(GameObject passedPlayer)
     {
-        player newPlayer = new player(passedPlayer, 0);
+        player newPlayer = new player(passedPlayer, 0, false);
         players.Add(newPlayer);
     }
 
@@ -72,13 +77,15 @@ public class CameraManager : MonoBehaviour
 
     [System.Serializable] public struct player
     {
-        public player(GameObject passedPlayer, int passedPlace)
+        public player(GameObject passedPlayer, int passedPlace, bool isLocked)
         {
             this.reference = passedPlayer;
             this.placement = passedPlace;
+            this.isLocked = isLocked;
         }
 
         public GameObject reference;
         public int placement;
+        public bool isLocked;
     }
 }
