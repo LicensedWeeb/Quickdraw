@@ -10,6 +10,7 @@ public class OffScreenHandler : MonoBehaviour
     {
         if(col.CompareTag("Player"))
         {
+            col.gameObject.GetComponent<CharacterController>().enabled = false;
             GameObject tumbleWeedClone = Instantiate(tumbleWeed);
             tumbleWeedClone.transform.position = col.gameObject.transform.position;
             tumbleWeedClone.GetComponent<TumbleWeed>().setUp(col.gameObject.transform, destination);

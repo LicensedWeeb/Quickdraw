@@ -6,7 +6,7 @@ public class TumbleWeed : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private float speed;
 
-    void Update()
+    void FixedUpdate()
     {
         float distance = Vector3.Distance(transform.position, target.position);
 
@@ -17,6 +17,7 @@ public class TumbleWeed : MonoBehaviour
         else
         {
             player.position = transform.position;
+            player.gameObject.GetComponent<CharacterController>().enabled = true;
             Destroy(gameObject);
         }
     }
