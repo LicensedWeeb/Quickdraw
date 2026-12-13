@@ -214,6 +214,7 @@ MonoBehaviour:
   modelPos: {fileID: 8992764841893511617}
   SelectedCharacter: 
   Input: {x: 0, y: 0}
+  characterController: {fileID: 0}
   gravity: -15
   gravityMultiplier: 1
   velocity: 0
@@ -227,13 +228,13 @@ MonoBehaviour:
     isSprinting: 0
     currentSpeed: 0
   slideSpeed: 0.5
-  boostedSlideSpeed: 3
+  boostedSlideSpeed: 2
   currentSlideSpeed: 0
-  maxSlideTime: 1
+  maxSlideTime: 0.5
   slideTimer: 0
-  slideCooldown: 1
-  playerObj: {fileID: 937901331675723541}
-  slideYScale: 0.5
+  slideCooldown: 0.7
+  isSliding: 0
+  slideYScaleMult: 0.5
   maxGrappleDistance: 100
   grappleDelay: 10
   grappleTimer: 0
