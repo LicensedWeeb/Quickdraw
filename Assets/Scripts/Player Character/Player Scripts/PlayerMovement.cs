@@ -266,7 +266,7 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("Sliding");
 
 
-        if (context.started && slideCooldownTimer <= 0.0f && !isSliding && isGrounded())
+        if (context.started && slideCooldownTimer <= 0.0f && !isSliding && isGrounded() && characterController.enabled)
         {
             isSliding = true;
             transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y * slideYScaleMult, transform.localScale.z);
@@ -284,7 +284,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if(!context.started) return;
 
-        if (context.started)
+        if (context.started && characterController.enabled)
         {
             RaycastHit hit;
             Debug.DrawRay(transform.position, (transform.forward + transform.up) * maxGrappleDistance, Color.red, 2f);

@@ -74,7 +74,7 @@ public class GenerateRandomItem : MonoBehaviour
                             Destroy(playerPowerups.powerupObj);
                         }
                         playerPowerups.powerupObj = itemArray.itemOptions[i].item;  // Moved this here to avoid issues with
-                        if(playerPowerups.handBone != null)     // Spawns object and parents it to hand
+                        if(playerPowerups.handBone != null && playerPowerups.powerupObj != null)     // Spawns object and parents it to hand
                         {
                             Debug.LogWarning( playerPowerups.powerupObj.name + " Has been spawned");
                             playerPowerups.powerupObj = Instantiate(playerPowerups.powerupObj, playerPowerups.handBone.transform);
