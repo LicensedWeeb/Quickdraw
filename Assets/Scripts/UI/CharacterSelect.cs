@@ -14,6 +14,7 @@ public class CharacterSelect : MonoBehaviour
     [SerializeField] private GameObject[] characterModels;
     [SerializeField] private GameObject selectUI;
     [SerializeField] private PlayerPointers[] playerPointers;
+    [SerializeField] private GameObject waitForPlayerObj;
 
     [Header("Ready Players")]
     [SerializeField] private TextMeshProUGUI playerCountTxt;
@@ -38,6 +39,10 @@ public class CharacterSelect : MonoBehaviour
         if (CurrentPlayer == null)
         {
             CurrentPlayer = camManager.players[playerNum].reference;
+        }
+        else
+        {
+            waitForPlayerObj.SetActive(false);
         }
 
         playerCountTxt.text = playerNum + "/" + camManager.players.Count;
