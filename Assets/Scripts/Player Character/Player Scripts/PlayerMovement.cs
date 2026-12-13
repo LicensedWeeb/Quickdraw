@@ -25,7 +25,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Bullshit")]
     public Vector2 Input;
-    private CharacterController characterController;
+    [HideInInspector] public CharacterController characterController;
     private Vector3 direction;
 
     private Rigidbody rb;
@@ -53,9 +53,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float slideCooldown = 0.2f;
     private float slideCooldownTimer = 0f;
 
-    [SerializeField] private Transform playerObj;
     public bool isSliding;
-    public float slideYScale = 0.5f;
+    public float slideYScaleMult = 0.5f;
     private float startYScale = 1f;
 
     [Header("Grapple Hook Variables")]
@@ -64,8 +63,6 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float grappleTimer = 0f;
 
-    [SerializeField] private float grappleSpeed = 10f;
-
     [SerializeField] private float maxGrappleTime = 0.1f;
 
     private Vector3 grapplePoint;
@@ -73,8 +70,6 @@ public class PlayerMovement : MonoBehaviour
     public float grappleCooldown = 1f;
 
     private bool isGrappling;
-
-    public float overShootYAxis;
 
     public LineRenderer grappleLineRenderer;
 
@@ -92,8 +87,8 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Physics Integration")]
     private Vector3 PhysVel = Vector3.zero;
-    private Vector3 PhysAccel = Vector3.zero;
-    private Vector3 PhysImpulse = Vector3.zero;
+    private Vector3 physAccel = Vector3.zero;
+    private Vector3 physImpulse = Vector3.zero;
     public float mass = 2;
     private float invMass = 0;
     [SerializeField] private float dragCoeff = 0.5f;
@@ -109,10 +104,8 @@ public class PlayerMovement : MonoBehaviour
             invMass = 1/mass;
         }
         SelectedCharacter = "Cowgirl";
-        startYScale = playerObj.localScale.y;
-        slideYScale = playerObj.localScale.y * 0.5f;
+        startYScale = transform.localScale.y;
         currentSlideSpeed = slideSpeed;
-        
     }
     private void Update()
     {
@@ -123,6 +116,12 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!characterController.enabled)   // Impulse and accel could baloon if re-enabled
+        {
+            physAccel = Vector3.zero;
+            physImpulse = Vector3.zero;
+            return;
+        }
         applyMovement();
         if (isSliding == true)
         {
@@ -135,11 +134,13 @@ public class PlayerMovement : MonoBehaviour
             {
                 isSliding = false;
                 slideTimer = 0f;
-                playerObj.localScale = new Vector3(playerObj.localScale.x, startYScale, playerObj.localScale.z);
+                transform.localScale = new Vector3(transform.localScale.x, startYScale, transform.localScale.z);
+                model.transform.localScale = new Vector3(model.transform.localScale.x, model.transform.localScale.y * slideYScaleMult, model.transform.localScale.z);
                 characterController.Move(transform.up * characterController.height);
-                characterController.height *= 2;
+                characterController.height *= 1/slideYScaleMult;
                 slideCooldownTimer = slideCooldown;
                 currentSlideSpeed = slideSpeed;
+                
                 Debug.Log("Stop Sliding");
 
             }
@@ -152,6 +153,8 @@ public class PlayerMovement : MonoBehaviour
         if (isGrappling)
         {
             Vector3 direction = (grapplePoint - transform.position).normalized;
+
+            grappleTimer += Time.fixedDeltaTime;
 
             // Accelerate towards grapple point
             AddAccel(direction * grappleAcceleration);
@@ -263,12 +266,14 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("Sliding");
 
 
-        if (context.started && slideCooldownTimer <= 0.0f && slideTimer < maxSlideTime && isGrounded())
+        if (context.started && slideCooldownTimer <= 0.0f && !isSliding && isGrounded() && characterController.enabled)
         {
             isSliding = true;
-            playerObj.localScale = new Vector3(playerObj.localScale.x, slideYScale, playerObj.localScale.z);
-            characterController.height *= 0.5f;
-            characterController.Move(-transform.up * characterController.height);
+            transform.localScale = new Vector3(transform.localScale.x, transform.localScale.y * slideYScaleMult, transform.localScale.z);
+            model.transform.localScale = new Vector3(model.transform.localScale.x, model.transform.localScale.y * 1/slideYScaleMult, model.transform.localScale.z);
+
+            characterController.height *= slideYScaleMult;
+            characterController.Move(-transform.up * characterController.height*slideYScaleMult);
             characterController.Move(direction * movement.currentSpeed * slideSpeed * Time.deltaTime);
         }
  
@@ -279,10 +284,10 @@ public class PlayerMovement : MonoBehaviour
     {
         if(!context.started) return;
 
-        if (context.started)
+        if (context.started && characterController.enabled)
         {
             RaycastHit hit;
-            Debug.DrawRay(transform.position, (transform.forward + transform.up) * 100f, Color.red, 2f);
+            Debug.DrawRay(transform.position, (transform.forward + transform.up) * maxGrappleDistance, Color.red, 2f);
             if (Physics.Raycast(transform.position, (transform.forward + transform.up), out hit, maxGrappleDistance))
             {
                 isGrappling = true;
@@ -296,11 +301,11 @@ public class PlayerMovement : MonoBehaviour
 
     void IntegrateVel(float DeltaTime)
       {
-           PhysVel += PhysImpulse * invMass;
+           PhysVel += physImpulse * invMass;
 
           Vector3 NewDisp = Vector3.zero;
 
-          PhysVel += PhysAccel * DeltaTime;
+          PhysVel += physAccel * DeltaTime;
           NewDisp = PhysVel * DeltaTime;
 
           NewDisp = new Vector3(NewDisp.x, NewDisp.y, 0.0f).normalized * NewDisp.magnitude;
@@ -314,20 +319,20 @@ public class PlayerMovement : MonoBehaviour
               PhysVel = Vector3.zero; // cancels out all velocity after hitting the ground 
           }
 
-          PhysAccel = Vector3.zero;
-          PhysImpulse = Vector3.zero;
+          physAccel = Vector3.zero;
+          physImpulse = Vector3.zero;
       }
       public void AddAccel(Vector3 Accel)
       {
-          PhysAccel += Accel;
+          physAccel += Accel;
       }
       public void AddForce(Vector3 Force)
       {
-          PhysAccel += Force*invMass;
+          physAccel += Force*invMass;
       }
       public void AddImpulse(Vector3 Impulse)
       {
-          PhysImpulse += Impulse;
+          physImpulse += Impulse;
       }
     private IEnumerator resetJumps()
     {

@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5443072589961180689
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8371900812177171744}
-  m_Layer: 0
-  m_Name: projectileSpawnPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8371900812177171744
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5443072589961180689}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2701726091381235778}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7372480515013230141
 GameObject:
   m_ObjectHideFlags: 0
@@ -43,6 +12,7 @@ GameObject:
   - component: {fileID: 3595318254177737008}
   - component: {fileID: 1493495240809986087}
   - component: {fileID: 3377090713526599342}
+  - component: {fileID: 6437615336256629767}
   - component: {fileID: 5258456383794730682}
   - component: {fileID: 5224746337691182629}
   - component: {fileID: 2169368392656656460}
@@ -67,9 +37,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2026881001517410849}
   - {fileID: 8992764841893511617}
-  - {fileID: 937901331675723541}
-  - {fileID: 8371900812177171744}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &3595318254177737008
@@ -163,9 +132,9 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Slide[/Keyboard/leftCtrl]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5224746337691182629}
-        m_TargetAssemblyTypeName: PlayerPowerups, Assembly-CSharp
-        m_MethodName: UseAbility
+      - m_Target: {fileID: 1493495240809986087}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: sprint
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -210,10 +179,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52429d15f26135e43b21d7af4e75e003, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  model: {fileID: 454802978198908335}
+  model: {fileID: 1687509713091997851}
   modelPos: {fileID: 8992764841893511617}
   SelectedCharacter: 
   Input: {x: 0, y: 0}
+  characterController: {fileID: 0}
   gravity: -15
   gravityMultiplier: 1
   velocity: 0
@@ -232,18 +202,16 @@ MonoBehaviour:
   maxSlideTime: 1
   slideTimer: 0
   slideCooldown: 1
-  playerObj: {fileID: 937901331675723541}
-  slideYScale: 0.5
+  isSliding: 0
+  slideYScaleMult: 0.5
   maxGrappleDistance: 100
   grappleDelay: 10
   grappleTimer: 0
-  grappleSpeed: 10
   maxGrappleTime: 0.1
   grappleCooldown: 1
-  overShootYAxis: 2
   grappleLineRenderer: {fileID: 0}
-  grappleAcceleration: 40
-  maxGrappleSpeed: 30
+  grappleAcceleration: 100
+  maxGrappleSpeed: 100
   grappleStopDistance: 2
   grappleVelocity: {x: 0, y: 0, z: 0}
   isStunned: 0
@@ -276,6 +244,33 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &6437615336256629767
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7372480515013230141}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 120
+  m_CollisionDetection: 0
 --- !u!136 &5258456383794730682
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -293,12 +288,12 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2.51018
+  m_Height: 2
   m_Direction: 1
-  m_Center: {x: -0, y: 0.25509, z: 0}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &5224746337691182629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,14 +308,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPowerups
   powerupObj: {fileID: 0}
   handBone: {fileID: 0}
-  projectileSpawnPoint: {fileID: 5443072589961180689}
-  dynamitePropulsion: 6
+  projectileSpawnPoint: {fileID: 0}
+  dynamitePropulsion: 20
   goldenNuggetTime: 1
   isNuggetTime: 0
   isLockingOn: 0
   lockOnTime: 1
-  quickDrawForce: 20
-  dashForce: 200
+  quickDrawForce: 6
+  dashForce: 6
 --- !u!114 &2169368392656656460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -377,7 +372,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2701726091381235778}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &3401625143318989069
+--- !u!1001 &4472626149047637049
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -391,7 +386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.896
+      value: -0.9
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -399,7 +394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalRotation.x
@@ -407,7 +402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalRotation.z
@@ -419,7 +414,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -430,21 +425,21 @@ PrefabInstance:
       value: CowgirlAnims
       objectReference: {fileID: 0}
     - target: {fileID: 2988922225912259746, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
-      propertyPath: m_TagString
-      value: Player
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
---- !u!1 &454802978198908335 stripped
+--- !u!1 &1687509713091997851 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2988922225912259746, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
-  m_PrefabInstance: {fileID: 3401625143318989069}
+  m_PrefabInstance: {fileID: 4472626149047637049}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &937901331675723541 stripped
+--- !u!4 &2026881001517410849 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2463777139312655896, guid: 40ec100e06c2ea9498e3dba22666dcfc, type: 3}
-  m_PrefabInstance: {fileID: 3401625143318989069}
+  m_PrefabInstance: {fileID: 4472626149047637049}
   m_PrefabAsset: {fileID: 0}
