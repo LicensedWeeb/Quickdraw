@@ -63,8 +63,6 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float grappleTimer = 0f;
 
-    [SerializeField] private float grappleSpeed = 10f;
-
     [SerializeField] private float maxGrappleTime = 0.1f;
 
     private Vector3 grapplePoint;
@@ -72,8 +70,6 @@ public class PlayerMovement : MonoBehaviour
     public float grappleCooldown = 1f;
 
     private bool isGrappling;
-
-    public float overShootYAxis;
 
     public LineRenderer grappleLineRenderer;
 
@@ -157,6 +153,8 @@ public class PlayerMovement : MonoBehaviour
         if (isGrappling)
         {
             Vector3 direction = (grapplePoint - transform.position).normalized;
+
+            grappleTimer += Time.fixedDeltaTime;
 
             // Accelerate towards grapple point
             AddAccel(direction * grappleAcceleration);
