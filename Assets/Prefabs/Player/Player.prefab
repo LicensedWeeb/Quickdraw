@@ -132,13 +132,13 @@ MonoBehaviour:
     m_ActionName: 'Gameplay/Slide[/Keyboard/leftCtrl]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 1493495240809986087}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: sprint
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -206,13 +206,11 @@ MonoBehaviour:
   maxGrappleDistance: 100
   grappleDelay: 10
   grappleTimer: 0
-  grappleSpeed: 10
   maxGrappleTime: 0.1
   grappleCooldown: 1
-  overShootYAxis: 2
   grappleLineRenderer: {fileID: 3447726858944767097}
-  grappleAcceleration: 40
-  maxGrappleSpeed: 30
+  grappleAcceleration: 100
+  maxGrappleSpeed: 100
   grappleStopDistance: 2
   grappleVelocity: {x: 0, y: 0, z: 0}
   isStunned: 0
