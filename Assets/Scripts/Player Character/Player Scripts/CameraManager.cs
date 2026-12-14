@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Cinemachine;
+using UnityEngine.InputSystem.Processors;
 
 public class CameraManager : MonoBehaviour
 {
@@ -47,7 +48,7 @@ public class CameraManager : MonoBehaviour
 
     public void AddPlayer(GameObject passedPlayer)
     {
-        player newPlayer = new player(passedPlayer, 0, false);
+        player newPlayer = new player(passedPlayer, 0, false, false);
         players.Add(newPlayer);
     }
 
@@ -77,15 +78,17 @@ public class CameraManager : MonoBehaviour
 
     [System.Serializable] public struct player
     {
-        public player(GameObject passedPlayer, int passedPlace, bool isLocked)
+        public player(GameObject passedPlayer, int passedPlace, bool isLocked, bool isDead)
         {
-            this.reference = passedPlayer;
-            this.placement = passedPlace;
+            reference = passedPlayer;
+            placement = passedPlace;
             this.isLocked = isLocked;
+            this.isDead = isDead;
         }
 
         public GameObject reference;
         public int placement;
         public bool isLocked;
+        public bool isDead;
     }
 }

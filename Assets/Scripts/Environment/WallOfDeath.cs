@@ -54,6 +54,7 @@ public class WallOfDeath : MonoBehaviour
             if(camManager != null)
             {
                 CameraManager.player deadPlayer = camManager.FindPlayer(other.gameObject);
+                CameraManager.player swappingPlayer = deadPlayer;
                 if (deadPlayer.reference != null)
                 {
                     for(int i = 0; i < camManager.players.Count; ++i)
@@ -61,8 +62,22 @@ public class WallOfDeath : MonoBehaviour
                         if (camManager.players[i].placement == deadPlayer.placement)
                         {
                             deadPlayer.isLocked = true; // Locks player placement
+                            deadPlayer.isDead = true;
                             camManager.players[i] = deadPlayer;
+                        }   // Checks if current player comes after dead player to replace them in placement
+                        else if(deadPlayer.placement > camManager.players[i].placement && !camManager.players[i].isLocked)
+                        {
+                            swappingPlayer = camManager.players[i];
                         }
+
+                    }
+                    if(swappingPlayer.reference != deadPlayer.reference)
+                    {
+                        int placementSwap = deadPlayer.placement;
+                        deadPlayer.placement = swappingPlayer.placement;
+                        swappingPlayer.placement = placementSwap;
+                        camManager.players[swappingPlayer.placement - 1] = swappingPlayer;
+                        camManager.players[deadPlayer.placement - 1] = deadPlayer;
                     }
                 }
             }
