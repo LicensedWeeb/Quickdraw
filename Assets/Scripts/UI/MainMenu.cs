@@ -5,7 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     public void play()
     {
-        SceneManager.LoadScene("CharacterSelectTest");
+        SceneManager.LoadScene("Level 1");
     }
 
     public void quit()
