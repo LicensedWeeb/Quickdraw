@@ -230,7 +230,7 @@ MonoBehaviour:
   slideSpeed: 0.5
   boostedSlideSpeed: 2
   currentSlideSpeed: 0
-  maxSlideTime: 0.5
+  maxSlideTime: 0.3
   slideTimer: 0
   slideCooldown: 0.7
   isSliding: 0
