@@ -65,7 +65,7 @@ public class WallOfDeath : MonoBehaviour
                             deadPlayer.isDead = true;
                             camManager.players[i] = deadPlayer;
                         }   // Checks if current player comes after dead player to replace them in placement
-                        else if(deadPlayer.placement > camManager.players[i].placement && !camManager.players[i].isLocked)
+                        else if(deadPlayer.placement > camManager.players[i].placement && !camManager.players[i].isDead)
                         {
                             swappingPlayer = camManager.players[i];
                         }
