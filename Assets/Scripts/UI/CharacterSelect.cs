@@ -7,6 +7,7 @@ using static PlayerMovement;
 public class CharacterSelect : MonoBehaviour
 {
     private CameraManager camManager;
+    private GameplayHud gameplayHud;
 
     [Header("Character Select")]
     public GameObject CurrentPlayer;
@@ -15,6 +16,7 @@ public class CharacterSelect : MonoBehaviour
     [SerializeField] private GameObject selectUI;
     [SerializeField] private PlayerPointers[] playerPointers;
     [SerializeField] private GameObject waitForPlayerObj;
+    [SerializeField] private GameObject SelectPrompt;
 
     [Header("Ready Players")]
     [SerializeField] private TextMeshProUGUI playerCountTxt;
@@ -23,13 +25,14 @@ public class CharacterSelect : MonoBehaviour
 
     [Header("Skin Select")]
     public int currentSkin;
-    private int selectedCharacter;
+    private int selectedCharacter = -1;
     [SerializeField] private TextMeshProUGUI skinNameTxt;
     [SerializeField] private Skins[] characterSkins;
 
     private void Start()
     {
         camManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
+        gameplayHud = GameObject.Find("GameplayUI").GetComponent<GameplayHud>();
         Time.timeScale = 0f;
         nextBtn.sprite = nextBtnSprites[0];
     }
@@ -110,11 +113,14 @@ public class CharacterSelect : MonoBehaviour
 
     public void NextPlayer()
     {
-        if (camManager.players.Count > 0)
+        if (camManager.players.Count > 0 && selectedCharacter != -1)
         {
+            SelectPrompt.SetActive(false);
+
             if (playerNum < camManager.players.Count)
             {
-                playerNum++;
+                gameplayHud.addPlayer(CurrentPlayer);
+                playerNum++;               
 
                 if (playerNum >= camManager.players.Count)
                 {
@@ -124,6 +130,7 @@ public class CharacterSelect : MonoBehaviour
                 {
                     CurrentPlayer = camManager.players[playerNum].reference;
                     nextBtn.sprite = nextBtnSprites[0];
+                    selectedCharacter = -1;
                 }
             }
             else
@@ -131,6 +138,10 @@ public class CharacterSelect : MonoBehaviour
                 Time.timeScale = 1f;
                 selectUI.SetActive(false);
             }
+        }
+        else
+        {
+            SelectPrompt.SetActive(true);
         }
     }
 
