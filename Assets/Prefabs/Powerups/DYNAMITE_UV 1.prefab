@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.023
+      value: 47.678158
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.185
+      value: -2.6336174
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.248
+      value: -0.11268011
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -150,10 +150,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DynamiteExplosion
   explosionTime: 1.5
-  explosionTimer: 0
+  explosionTimer: 1.5
   explosionRadius: 4
   explosionImpulse: 10
-  IsExploding: 0
+  IsExploding: 1
   cameraManager: {fileID: 0}
 --- !u!54 &1342190240336022022
 Rigidbody:
@@ -178,7 +178,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 72
   m_CollisionDetection: 0
@@ -199,7 +199,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.23, y: 0.078, z: 0.1}
   m_Center: {x: -0.05, y: 0.087, z: -0.06}

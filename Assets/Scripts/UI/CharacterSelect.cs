@@ -41,7 +41,8 @@ public class CharacterSelect : MonoBehaviour
     {
         if (CurrentPlayer == null)
         {
-            CurrentPlayer = camManager.players[playerNum].reference;
+            if (playerNum > -1 && playerNum < camManager.players.Count)
+                CurrentPlayer = camManager.players[playerNum].reference;
         }
         else
         {
@@ -53,6 +54,8 @@ public class CharacterSelect : MonoBehaviour
 
     public void CowGirl()
     {
+        if (CurrentPlayer == null)
+            return;
         SpawnPrefab(0);
         selectedCharacter = 0;
         currentSkin = 0;
@@ -63,6 +66,8 @@ public class CharacterSelect : MonoBehaviour
 
     public void Outlaw()
     {
+        if (CurrentPlayer == null)
+            return;
         SpawnPrefab(1);
         selectedCharacter = 1;
         currentSkin = 0;
@@ -73,6 +78,8 @@ public class CharacterSelect : MonoBehaviour
 
     public void Prospector()
     {
+        if (CurrentPlayer == null)
+            return;
         SpawnPrefab(2);
         selectedCharacter = 2;
         currentSkin = 0;
@@ -83,6 +90,8 @@ public class CharacterSelect : MonoBehaviour
 
     public void Barkeeper()
     {
+        if (CurrentPlayer == null)
+            return;
         SpawnPrefab(3);
         selectedCharacter = 3;
         currentSkin = 0;
@@ -93,12 +102,20 @@ public class CharacterSelect : MonoBehaviour
 
     void SpawnPrefab(int passedInt)
     {
-        Destroy(CurrentPlayer.GetComponent<PlayerMovement>().model);
-        CurrentPlayer.GetComponent<PlayerMovement>().model = Instantiate(characterModels[passedInt]);
-        CurrentPlayer.GetComponent<PlayerMovement>().model.transform.parent = CurrentPlayer.transform;
-        CurrentPlayer.GetComponent<PlayerMovement>().model.transform.position = CurrentPlayer.GetComponent<PlayerMovement>().modelPos.position;
-        CurrentPlayer.GetComponent<PlayerMovement>().grappleLineRenderer = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<LineRenderer>();
-        CurrentPlayer.GetComponent<PlayerAnimationInput>().animator = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<Animator>();
+        PlayerMovement playerMove = CurrentPlayer.GetComponent<PlayerMovement>();
+        PlayerPowerups playerPowerups = CurrentPlayer.GetComponent<PlayerPowerups>();
+        if (playerMove != null )
+        {
+            Destroy(playerMove.model);
+            playerMove.model = Instantiate(characterModels[passedInt]);
+            playerMove.model.transform.parent = CurrentPlayer.transform;
+            playerMove.model.transform.position = CurrentPlayer.GetComponent<PlayerMovement>().modelPos.position;
+            playerMove.grappleLineRenderer = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<LineRenderer>();
+            JointData joint = playerMove.model.GetComponent<JointData>();
+            if (joint != null)
+                playerPowerups.handBone = joint.PowerupJoint;
+            CurrentPlayer.GetComponent<PlayerAnimationInput>().animator = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<Animator>();
+        }
     }
 
     void UpdatePointer()

@@ -3,7 +3,7 @@ using UnityEngine;
 public class DynamiteExplosion : MonoBehaviour
 {
     public float explosionTime = 1.0f;
-    [HideInInspector] public     float explosionTimer = 0.0f;
+    [HideInInspector] public float explosionTimer = 0.0f;
 
     [SerializeField] private float explosionRadius = 1.0f;
     [SerializeField] private float explosionImpulse = 1.0f;

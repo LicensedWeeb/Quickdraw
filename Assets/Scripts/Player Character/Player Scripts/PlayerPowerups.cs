@@ -29,11 +29,7 @@ public class PlayerPowerups : MonoBehaviour
     void Start()
     {
         body = GetComponent<PlayerMovement>();
-        cameraManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
-        JointData joint = body.model.GetComponent<JointData>();
-        if (joint != null)
-            handBone = joint.PowerupJoint;
-       
+        cameraManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();   
     }
 
     public void UseAbility(InputAction.CallbackContext context)

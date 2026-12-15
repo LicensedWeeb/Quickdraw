@@ -73,6 +73,7 @@ public class GenerateRandomItem : MonoBehaviour
                             Debug.LogWarning("Destroyed by Item Box?");
                             Destroy(playerPowerups.powerupObj);
                         }
+                        Debug.LogWarning(playerPowerups.powerupObj);
                         playerPowerups.powerupObj = itemArray.itemOptions[i].item;  // Moved this here to avoid issues with
                         if(playerPowerups.handBone != null && playerPowerups.powerupObj != null)     // Spawns object and parents it to hand
                         {
