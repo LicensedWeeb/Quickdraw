@@ -17,6 +17,7 @@ public class CharacterSelect : MonoBehaviour
     [SerializeField] private PlayerPointers[] playerPointers;
     [SerializeField] private GameObject waitForPlayerObj;
     [SerializeField] private GameObject SelectPrompt;
+    private bool allPlayersReady;
 
     [Header("Ready Players")]
     [SerializeField] private TextMeshProUGUI playerCountTxt;
@@ -56,48 +57,64 @@ public class CharacterSelect : MonoBehaviour
     {
         if (CurrentPlayer == null)
             return;
-        SpawnPrefab(0);
-        selectedCharacter = 0;
-        currentSkin = 0;
-        UpdateSkinName();
-        UpdatePointer();
-        CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Cowgirl";
+
+        if (allPlayersReady == false)
+        {
+            SpawnPrefab(0);
+            selectedCharacter = 0;
+            currentSkin = 0;
+            UpdateSkinName();
+            UpdatePointer();
+            CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Cowgirl";
+        }
     }
 
     public void Outlaw()
     {
         if (CurrentPlayer == null)
             return;
-        SpawnPrefab(1);
-        selectedCharacter = 1;
-        currentSkin = 0;
-        UpdateSkinName();
-        UpdatePointer();
-        CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Outlaw";
+
+        if (allPlayersReady == false)
+        {
+            SpawnPrefab(1);
+            selectedCharacter = 1;
+            currentSkin = 0;
+            UpdateSkinName();
+            UpdatePointer();
+            CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Outlaw";
+        }
     }
 
     public void Prospector()
     {
         if (CurrentPlayer == null)
             return;
-        SpawnPrefab(2);
-        selectedCharacter = 2;
-        currentSkin = 0;
-        UpdateSkinName();
-        UpdatePointer();
-        CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Prospector";
+
+        if (allPlayersReady == false)
+        {
+            SpawnPrefab(2);
+            selectedCharacter = 2;
+            currentSkin = 0;
+            UpdateSkinName();
+            UpdatePointer();
+            CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Prospector";
+        }
     }
 
     public void Barkeeper()
     {
         if (CurrentPlayer == null)
             return;
-        SpawnPrefab(3);
-        selectedCharacter = 3;
-        currentSkin = 0;
-        UpdateSkinName();
-        UpdatePointer();
-        CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Barkeeper";
+
+        if (allPlayersReady == false)
+        {
+            SpawnPrefab(3);
+            selectedCharacter = 3;
+            currentSkin = 0;
+            UpdateSkinName();
+            UpdatePointer();
+            CurrentPlayer.GetComponent<PlayerMovement>().SelectedCharacter = "Barkeeper";
+        }
     }
 
     void SpawnPrefab(int passedInt)
@@ -137,23 +154,26 @@ public class CharacterSelect : MonoBehaviour
             if (playerNum < camManager.players.Count)
             {
                 gameplayHud.addPlayer(CurrentPlayer);
-                playerNum++;               
+                playerNum++;
 
                 if (playerNum >= camManager.players.Count)
                 {
                     nextBtn.sprite = nextBtnSprites[1];
+                    allPlayersReady = true;
                 }
                 else
                 {
                     CurrentPlayer = camManager.players[playerNum].reference;
                     nextBtn.sprite = nextBtnSprites[0];
-                    selectedCharacter = -1;
+                    selectedCharacter = -1;               
                 }
             }
             else
             {
                 Time.timeScale = 1f;
                 selectUI.SetActive(false);
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
             }
         }
         else
