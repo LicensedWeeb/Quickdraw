@@ -152,6 +152,17 @@
                 },
                 {
                     "name": "",
+                    "id": "59844d39-1bac-4d2d-8855-65007659f60b",
+                    "path": "<DualShockGamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "5702ee28-2427-4699-8681-61284b1331b1",
                     "path": "<Keyboard>/leftShift",
                     "interactions": "",
@@ -229,8 +240,30 @@
                 },
                 {
                     "name": "",
+                    "id": "cc68e85d-be92-4000-8e6e-3ea9a35873da",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PowerUp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "60667125-2699-4779-9863-da54df02a30b",
                     "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "GrappleHook",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2861699a-f9d9-4cc0-9a39-efd5c8457419",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
