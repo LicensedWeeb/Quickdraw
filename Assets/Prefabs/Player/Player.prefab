@@ -223,17 +223,17 @@ MonoBehaviour:
   maxJumps: 2
   speed: 5
   movement:
-    speed: 10
+    speed: 6.5
     multiplier: 2
-    acceleration: 20
+    acceleration: 12
     isSprinting: 0
     currentSpeed: 0
-  slideSpeed: 0.5
-  boostedSlideSpeed: 3
+  slideSpeed: 0.3
+  boostedSlideSpeed: 0.5
   currentSlideSpeed: 0
-  maxSlideTime: 1
+  maxSlideTime: 0.7
   slideTimer: 0
-  slideCooldown: 1
+  slideCooldown: 0.5
   isSliding: 0
   slideYScaleMult: 0.5
   maxGrappleDistance: 100
