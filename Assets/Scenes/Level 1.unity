@@ -3501,7 +3501,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 94.1
+  m_fontSize: 18
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -17834,6 +17834,7 @@ GameObject:
   - component: {fileID: 610805759}
   - component: {fileID: 610805758}
   - component: {fileID: 610805757}
+  - component: {fileID: 610805763}
   m_Layer: 0
   m_Name: gamefinishh
   m_TagString: Finish
@@ -17965,6 +17966,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &610805763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610805756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 601716a678287474dbc819b98badb684, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VictoryCondition
 --- !u!1001 &612398137
 PrefabInstance:
   m_ObjectHideFlags: 0
