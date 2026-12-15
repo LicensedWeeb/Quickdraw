@@ -165,7 +165,7 @@ public class PlayerMovement : MonoBehaviour
             // Update grapple line
             grappleLineRenderer.SetPosition(0, transform.position);
 
-            // Stop grappling when close enough
+            // Stop grappling when close enoug
             if (Vector3.Distance(transform.position, grapplePoint) <= grappleStopDistance)
             {
                 isGrappling = false;
