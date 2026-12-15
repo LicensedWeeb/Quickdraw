@@ -25,6 +25,7 @@ public class GenerateRandomItem : MonoBehaviour
     int ItemChanceCount = 0;
     CameraManager cameraScript;
     
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -58,20 +59,17 @@ public class GenerateRandomItem : MonoBehaviour
             
             if(playerPowerups != null)
             {
-                int RandNum = UnityEngine.Random.Range(0, ItemChanceCount + 1); 
-                for(int i = 0; i < itemArray.itemOptions.Length; ++i)
+                int RandNum = UnityEngine.Random.Range(0, ItemChanceCount + 1);
+                Debug.LogWarning(RandNum + " Max: " + ItemChanceCount);
+
+                for (int i = 0; i < itemArray.itemOptions.Length; ++i)
                 {
                    RandNum -= itemArray.itemOptions[i].chanceToGet;
                     if(RandNum <= 0)
                     {
-                        if (playerPowerups.powerupObj != null && playerPowerups.powerupObj.CompareTag("Slow Draw") && playerPowerups.isLockingOn)
+                        if (playerPowerups.powerupObj != null)
                             break;
-                        if(playerPowerups.powerupObj != null && playerPowerups.handBone != null)
-                        {
-                            Debug.LogWarning("Destroyed by Item Box?");
-                            Destroy(playerPowerups.powerupObj);
-                        }
-                        Debug.LogWarning(playerPowerups.powerupObj);
+
                         playerPowerups.powerupObj = itemArray.itemOptions[i].item;  // Moved this here to avoid issues with
                         if(playerPowerups.handBone != null && playerPowerups.powerupObj != null)     // Spawns object and parents it to hand
                         {

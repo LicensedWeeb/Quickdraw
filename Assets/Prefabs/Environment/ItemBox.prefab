@@ -159,6 +159,8 @@ MonoBehaviour:
       chanceToGet: 33
     - item: {fileID: 6352285824879250970, guid: 1efed842e48c3e846bfeec6ae4a7ff48, type: 3}
       chanceToGet: 33
+    - item: {fileID: 8405507177251077531, guid: 5ae8313e88d451f4ca657bdde1dc530d, type: 3}
+      chanceToGet: 33
   - placement: 2
     itemOptions:
     - item: {fileID: 7259270212743376188, guid: f856111ee3018f3458e6a5c1fcaffd3d, type: 3}
@@ -169,7 +171,6 @@ MonoBehaviour:
       chanceToGet: 25
     - item: {fileID: 6352285824879250970, guid: 1efed842e48c3e846bfeec6ae4a7ff48, type: 3}
       chanceToGet: 25
-  playerPrefab: {fileID: 7372480515013230141, guid: 03d23c0f8e86c604996c80a0c0b6b688, type: 3}
 --- !u!65 &3517831928145434605
 BoxCollider:
   m_ObjectHideFlags: 0

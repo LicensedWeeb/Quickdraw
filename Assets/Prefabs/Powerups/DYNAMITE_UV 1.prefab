@@ -151,7 +151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DynamiteExplosion
   explosionTime: 1.5
   explosionTimer: 1.5
-  explosionRadius: 4
+  explosionRadius: 6
   explosionImpulse: 10
   IsExploding: 1
   cameraManager: {fileID: 0}

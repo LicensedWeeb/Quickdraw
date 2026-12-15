@@ -2,6 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class WallOfDeath : MonoBehaviour
 {
@@ -78,6 +79,18 @@ public class WallOfDeath : MonoBehaviour
                         swappingPlayer.placement = placementSwap;
                         camManager.players[swappingPlayer.placement - 1] = swappingPlayer;
                         camManager.players[deadPlayer.placement - 1] = deadPlayer;
+                    }
+                    bool IsGameEnd = true;
+                    for(int i = 0; i < camManager.players.Count; ++i)
+                    {
+                        if(!camManager.players[i].isDead)
+                        {
+                            IsGameEnd = false;
+                        }
+                    }
+                    if(IsGameEnd)
+                    {
+                        SceneManager.LoadScene("MainMenu");
                     }
                 }
             }
