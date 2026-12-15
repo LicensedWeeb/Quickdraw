@@ -163,7 +163,7 @@ MonoBehaviour:
     itemOptions:
     - item: {fileID: 7259270212743376188, guid: f856111ee3018f3458e6a5c1fcaffd3d, type: 3}
       chanceToGet: 25
-    - item: {fileID: 2990215293730883498, guid: d033355b93eabfd4ca356ee46d404c3a, type: 3}
+    - item: {fileID: 977103237199294123, guid: 23aa100d78dfa734cb1ef9697d9c1d34, type: 3}
       chanceToGet: 25
     - item: {fileID: 6913206808759541790, guid: aa7e6a330362081439c2bcaa6de4a5ac, type: 3}
       chanceToGet: 25

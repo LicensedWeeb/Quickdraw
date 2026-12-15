@@ -126,7 +126,7 @@ public class CharacterSelect : MonoBehaviour
             Destroy(playerMove.model);
             playerMove.model = Instantiate(characterModels[passedInt]);
             playerMove.model.transform.parent = CurrentPlayer.transform;
-            playerMove.model.transform.position = CurrentPlayer.GetComponent<PlayerMovement>().modelPos.position;
+            playerMove.model.transform.position = playerMove.modelPos.position;
             playerMove.grappleLineRenderer = CurrentPlayer.GetComponent<PlayerMovement>().model.GetComponent<LineRenderer>();
             JointData joint = playerMove.model.GetComponent<JointData>();
             if (joint != null)

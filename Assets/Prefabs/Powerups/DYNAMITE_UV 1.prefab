@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 47.678158
+      value: 0.132
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.6336174
+      value: -0.152
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.11268011
+      value: 0.32
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e6b683961fe2d574ea8d8c4a9b7592a7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -144,7 +144,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6352285824879250970}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db50aafd0d5fd1541886b066f8a6b48e, type: 3}
   m_Name: 
@@ -178,7 +178,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 72
   m_CollisionDetection: 0
@@ -199,7 +199,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.23, y: 0.078, z: 0.1}
   m_Center: {x: -0.05, y: 0.087, z: -0.06}

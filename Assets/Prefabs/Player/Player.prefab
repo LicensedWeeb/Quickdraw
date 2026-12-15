@@ -341,13 +341,13 @@ MonoBehaviour:
   powerupObj: {fileID: 0}
   handBone: {fileID: 0}
   projectileSpawnPoint: {fileID: 7368943775628132044}
-  dynamitePropulsion: 20
+  dynamitePropulsion: 11
   goldenNuggetTime: 1
   isNuggetTime: 0
   isLockingOn: 0
   lockOnTime: 1
   quickDrawForce: 6
-  dashForce: 200
+  dashForce: 7
 --- !u!114 &2169368392656656460
 MonoBehaviour:
   m_ObjectHideFlags: 0

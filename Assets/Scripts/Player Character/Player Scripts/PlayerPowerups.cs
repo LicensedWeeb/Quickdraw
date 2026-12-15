@@ -51,7 +51,7 @@ public class PlayerPowerups : MonoBehaviour
             else if (powerupObj.CompareTag("Dash"))
             {
                 Debug.LogWarning("darsh");
-                body.AddImpulse(transform.forward * dashForce * body.mass); // Might need to just make this 
+                body.characterController.Move(transform.forward * dashForce); // Might need to just make this 
             }
             else if (powerupObj.CompareTag("Slow Draw") && !isLockingOn)
             {
@@ -73,9 +73,12 @@ public class PlayerPowerups : MonoBehaviour
                 
                 if (body != null && collider != null && explosion != null)
                 {
+                    Debug.LogWarning("death to the world");
+
                     collider.enabled = true;
                     body.isKinematic = false;
                     body.AddForce(transform.forward * dynamitePropulsion, ForceMode.Impulse);
+                    explosion.enabled = true;   // Had to add this for some reason dynamite was exploding with already given data
                     explosion.IsExploding = true;
                     explosion.explosionTimer = explosion.explosionTime;
                 }

@@ -3,7 +3,7 @@ using UnityEngine;
 public class DynamiteExplosion : MonoBehaviour
 {
     public float explosionTime = 1.0f;
-    [HideInInspector] public float explosionTimer = 0.0f;
+    [HideInInspector] public float explosionTimer = -1.0f;
 
     [SerializeField] private float explosionRadius = 1.0f;
     [SerializeField] private float explosionImpulse = 1.0f;
@@ -15,6 +15,8 @@ public class DynamiteExplosion : MonoBehaviour
     void Start()
     {
         cameraManager = GameObject.Find("CameraManager").GetComponent<CameraManager>();
+        if (IsExploding)
+            Debug.LogWarning("AHHHHHH");
     }
 
     // Update is called once per frame
@@ -22,6 +24,7 @@ public class DynamiteExplosion : MonoBehaviour
     {
         if (!IsExploding)
             return;
+
         if(explosionTimer > 0)
             explosionTimer -= Time.deltaTime;
         else if(cameraManager != null)

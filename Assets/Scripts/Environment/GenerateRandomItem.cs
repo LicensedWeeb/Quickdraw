@@ -22,7 +22,6 @@ public struct PlacementSetting
 public class GenerateRandomItem : MonoBehaviour
 {
     [SerializeField] PlacementSetting[] placementSettings;
-    [SerializeField] private GameObject playerPrefab;
     int ItemChanceCount = 0;
     CameraManager cameraScript;
     
@@ -30,7 +29,6 @@ public class GenerateRandomItem : MonoBehaviour
     void Start()
     {
         cameraScript = GameObject.Find("CameraManager").GetComponent<CameraManager>();
-
     }
 
     private void OnTriggerEnter(Collider other)
@@ -60,7 +58,7 @@ public class GenerateRandomItem : MonoBehaviour
             
             if(playerPowerups != null)
             {
-                int RandNum = UnityEngine.Random.Range(0, ItemChanceCount); 
+                int RandNum = UnityEngine.Random.Range(0, ItemChanceCount + 1); 
                 for(int i = 0; i < itemArray.itemOptions.Length; ++i)
                 {
                    RandNum -= itemArray.itemOptions[i].chanceToGet;
@@ -89,7 +87,6 @@ public class GenerateRandomItem : MonoBehaviour
                             //playerPowerups.powerupObj.transform.localPosition = Vector3.zero;
 
                         }
-                        break;
                     }   
                 }
             }
@@ -97,9 +94,4 @@ public class GenerateRandomItem : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

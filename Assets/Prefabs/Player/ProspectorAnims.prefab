@@ -29,7 +29,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3184125104172688370}
+  m_Father: {fileID: 9195494505386584534}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2197274661483188150
 PrefabInstance:
@@ -122,7 +122,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -5598535908942812092, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 7053406819828606560, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3023538594967128138}
     m_AddedComponents:
@@ -286,8 +286,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   PowerupJoint: {fileID: 8566443614884966027}
---- !u!4 &3184125104172688370 stripped
+--- !u!4 &9195494505386584534 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -5598535908942812092, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7053406819828606560, guid: d7f8f99bd998d274e9c56556825d7dd4, type: 3}
   m_PrefabInstance: {fileID: 2197274661483188150}
   m_PrefabAsset: {fileID: 0}
